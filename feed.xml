@@ -6,7 +6,15 @@
     <atom:link href="https://chung-mu.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>변호사 최우준(법률사무소 청무)의 법률 칼럼</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 13 Sep 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>고액 알바인 줄 알았다는 말은 왜 받아들여지지 않을까 ― 보이스피싱 현금수거책의 형사책임</title>
+      <link>https://chung-mu.com/column/voice-phishing-cash-courier/</link>
+      <guid>https://chung-mu.com/column/voice-phishing-cash-courier/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <category>형사</category>
+      <description>보이스피싱 현금수거책은 사기죄의 공동정범이나 전기통신금융사기특별법 위반으로 처벌될 수 있습니다. 대법원은 현금수거책의 고의는 미필적 인식으로 충분하고, 채용 경위·업무 방식·보수·나이와 경력을 종합해 판단한다고 봅니다(대법원 2024도10141). 고의가 갈리는 정황과 통장·체크카드를 넘긴 경우의 책임, 경찰 연락을 받았을 때의 준비를 변호사 최우준이 정리했습니다.</description>
+    </item>
     <item>
       <title>저작권 경고가 없다고 안전한 게 아닙니다 ― 유튜브 영상 속 음악 저작권의 두 층위</title>
       <link>https://chung-mu.com/column/youtube-music-copyright/</link>
