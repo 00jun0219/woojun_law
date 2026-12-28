@@ -189,11 +189,12 @@ def render(root, d, date):
     if cat != "칼럼":
         sub(r'<meta property="article:section" content="[^"]*"', f'<meta property="article:section" content="{cat}"')
         sub(r'<span class="cat-badge cat-column">칼럼</span>', f'<span class="cat-badge {CATEGORIES[cat]}">{cat}</span>')
-    image = f"{SITE}/최우준변호사.jpg"
+    image = f"{SITE}/choi-woojun-lawyer.jpg"
     if "capture" in m:
         image = f"{url}{CAPTURE}"
         for attr in ('property="og:image"', 'name="twitter:image"'): sub(rf'<meta {attr} content="[^"]*"', f'<meta {attr} content="{image}"')
     sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{url}"')
+    s = re.sub(r'\n\s*<meta property="article:modified_time" content="[^"]*" />', "", s)   # 틀 글의 수정일은 새 글에 가져오지 않음
     sub(r'(<nav class="breadcrumb"(?:(?!</nav>).)*<span>)[^<]*(</span>\s*</nav>)', lambda g: g[1] + e(m["crumb"]) + g[2])
     sub(r'<time datetime="[^"]*">[^<]*</time>', f'<time datetime="{date}">{y}년 {mo}월 {dd}일</time>')
     sub(r'<h1 class="article-title">.*?</h1>', f'<h1 class="article-title">{e(m["title"])}</h1>')

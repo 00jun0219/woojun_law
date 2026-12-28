@@ -45,7 +45,7 @@ def card(vid, title, pub):
     y, m, d = (int(x) for x in pub.split("-"))
     t = html.escape(title, quote=True)
     return (f'      <a class="yt" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
-            f'<span class="th"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /></span>'
+            f'<span class="th" aria-hidden="true"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{t}" width="480" height="360" loading="lazy" /></span>'   # alt는 검색용, 화면 읽기는 바로 옆 제목만 읽게(aria-hidden)
             f'<span class="tt">{t}</span><span class="dt">{y}년 {m}월 {d}일</span></a>\n')
 
 def main():

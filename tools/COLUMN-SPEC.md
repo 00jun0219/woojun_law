@@ -37,6 +37,7 @@
 1. `BreadcrumbList` — 3단계, position 1~3
 2. `BlogPosting` — `headline` · `description` · `datePublished`/`dateModified` · `url` · `mainEntityOfPage` · `keywords` · **`articleSection`(법률 분야: 형사 / 민사 / 부동산 / 가사·상속 / 엔터테인먼트·IP)**
    `author`/`publisher`는 `@id` 참조이므로 **절대 건드리지 말 것**
+   **이미 올린 칼럼의 내용을 실제로 고쳤으면** `python tools/touch-column.py <slug>`로 `dateModified`·`article:modified_time`·sitemap `lastmod`를 함께 바꾼다. 고치지 않은 글의 날짜는 바꾸지 않는다.
 3. `FAQPage` — 본문 "자주 묻는 질문" 섹션과 **1:1 정확히 대응**
 
 ## 2. 본문 문체 — 블로그와 다르다

@@ -35,10 +35,11 @@ img{max-width:100%}
 .hero-media .m{display:none}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#2B2622 0%,#2B2622 23%,rgba(43,38,34,.88) 31%,rgba(43,38,34,.5) 41%,rgba(43,38,34,0) 50%)}
 .hero-text{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 96px;max-width:640px;color:#F7F5F0}
+.hero-h{margin:0;font-size:inherit;font-weight:400;line-height:normal}
 .hero-name{margin:0;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
 .hero-name .t{font-size:30px;font-weight:600;letter-spacing:.18em;color:#F1ECE4}
 .hero-name .n{font-size:78px;line-height:1.1;letter-spacing:.05em;color:#FBF9F5}
-.hero h1{margin:30px 0 0;font-size:26px;font-weight:700;line-height:1.6;letter-spacing:-.02em;color:#FBF9F5}
+.hero .hero-slogan{margin:30px 0 0;font-size:26px;font-weight:700;line-height:1.6;letter-spacing:-.02em;color:#FBF9F5}
 .hero .rule{display:block;width:56px;height:1.5px;margin:32px 0 28px;background:#BDB3A6}
 .hero ul{margin:0;padding:0;list-style:none;font-size:16.5px;line-height:2;color:#CFC6BA}
 .band{background:var(--brown);color:#E9E4DC;display:flex;align-items:center;justify-content:center;padding:0 56px;height:104px;font-size:18px;letter-spacing:.01em}
@@ -178,7 +179,7 @@ img{max-width:100%}
   .hero-media img,.hero-media video{right:-60px}
   .hero-text{padding-left:64px;max-width:560px}
   .hero-name .n{font-size:66px}.hero-name .t{font-size:26px}
-  .hero h1{font-size:23px}
+  .hero .hero-slogan{font-size:23px}
   .band{font-size:16px;padding:0 24px}.band .sep{margin:0 16px}
   .qk{display:none}
 }
@@ -210,7 +211,7 @@ img{max-width:100%}
   .hero-text{position:absolute;left:0;right:0;bottom:0;height:auto;max-width:none;padding:0 20px 30px;text-align:center;align-items:center}
   .hero-name{justify-content:center;gap:10px}
   .hero-name .t{font-size:clamp(18px,5.6vw,22px);letter-spacing:.16em}.hero-name .n{font-size:clamp(46px,14vw,56px)}
-  .hero h1{margin-top:16px;font-size:clamp(15.5px,4.6vw,18px);line-height:1.65}
+  .hero .hero-slogan{margin-top:16px;font-size:clamp(15.5px,4.6vw,18px);line-height:1.65}
   .hero .rule,.hero ul{display:none}
   .band{display:block;height:auto;padding:16px 12px;text-align:center;font-family:'Noto Serif KR',serif;font-size:14px;line-height:1.9}
   .band .sep{margin:0 6px}.band .gsep{display:none}
@@ -328,7 +329,7 @@ img{max-width:100%}
   body,.sr,.sm,.band,.hc-title,.h2,.about h2,.way h2,.faq summary,.lk,.pill,.mbar a,.mnav a,.ftin{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
   .logo .n,.hero-name .n{font-family:'Song Myung',serif}
   .logo .t,.hero-name .t{font-weight:500}
-  .hero h1{font-weight:600;letter-spacing:-.02em;line-height:1.55}
+  .hero .hero-slogan{font-weight:600;letter-spacing:-.02em;line-height:1.55}
   .h2,.about h2,.way h2{font-weight:650;letter-spacing:-.03em;line-height:1.32}
   .pa .t,.hc-title,.step h3,.way h3,.faq summary{font-weight:600;letter-spacing:-.02em}
   .pa .d,.hc-excerpt,.lead,.step p,.way .col p,.faq details p,.loc .tr,.yt .tt{font-family:'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;line-height:1.75}
@@ -344,7 +345,7 @@ img{max-width:100%}
 #main-nav.sc .hd{transform:translateY(12px)}
 html{scroll-padding-top:80px}
 /* 첫 화면 이름 위 지역 줄 */
-.hero-org{margin:0 0 14px;font-size:15px;font-weight:500;letter-spacing:.14em;color:#CFC6BA}
+.hero-org{display:block;margin:0 0 14px;font-size:15px;font-weight:500;letter-spacing:.14em;color:#CFC6BA}
 /* 첫 화면 상담 버튼·대표전화(PC) */
 .hero-cta{display:flex;align-items:center;gap:22px;margin-top:30px}
 .hbtn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:#F7F5F0;color:var(--brown-d);font-size:15.5px;font-weight:600;transition:background .2s}
