@@ -118,6 +118,35 @@ class T(unittest.TestCase):
             with self.assertRaises(self.cs.Problem, msg=bad): self.cs.load(self.draft("test-j", "2027-01-05", P + bad))
         with self.assertRaises(self.cs.Problem): self.cs.load(self.draft("test-j", "2027-01-05", title='따옴표 " 제목'))
 
+    def test_case_category_capture_and_no_disclaimer(self):
+        import struct, zlib
+        def chunk(k, b): return struct.pack(">I", len(b)) + k + b + struct.pack(">I", zlib.crc32(k + b))
+        def png(*extra): return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0)) + b"".join(extra) + chunk(b"IDAT", zlib.compress(b"\0\0")) + chunk(b"IEND", b"")
+        def put(d, b):
+            with open(os.path.join(d, "capture.png"), "wb") as f: f.write(b)
+        t = "<table>\n<tr><th>항목</th><th>결과</th></tr>\n<tr><td>위자료</td><td>일부 인정</td></tr>\n</table>"
+        d = self.draft("test-n", "2027-01-05", P + t, category="사례", capture="판결문 캡처", disc="", faq=[])
+        with self.assertRaisesRegex(self.cs.Problem, "capture"): self.cs.load(d)                  # 그림이 없음
+        put(d, png(chunk(b"tEXt", b"Author\0x")))
+        with self.assertRaisesRegex(self.cs.Problem, "덧붙은 정보"): self.cs.load(d)
+        put(d, png()); self.assertIn("| 위자료 | 일부 인정 |", self.cs.public_text(self.cs.load(d))); self.ok(d)
+        self.ok(self.draft("test-o", "2027-01-07", category="수행업무"))
+        chip = lambda c: f"""onclick="filterPosts('{c}', this)">{c}</button>"""
+        self.assertNotIn(chip("수행업무"), self.main_show("column/index.html"))
+        self.assertEqual(self.run_ci("2027-01-05")[0], "test-n")
+        page, hub = self.main_show("column/test-n/index.html"), self.main_show("column/index.html")
+        self.assertIn('<span class="cat-badge cat-case">사례</span>', page); self.assertIn('<img src="/column/test-n/capture.png" alt="판결문 캡처"', page)
+        self.assertIn('property="og:image" content="https://chung-mu.com/column/test-n/capture.png"', page)
+        self.assertNotIn("법률 자문이 아닙니다", page); self.assertNotIn("자주 묻는 질문", page)
+        self.assertIn('href="/column/test-n/" data-category="사례"', hub); self.assertNotIn(chip("수행업무"), hub); self.assertIn("column/test-n/capture.png", self.main_files())
+        self.assertNotIn("capture.png", self.main_show("index.html")); self.assertIn("- [사례] 시험 칼럼 test-n", self.main_show("llms.txt"))
+        self.assertEqual(self.run_ci("2027-01-07")[0], "test-o"); hub = self.main_show("column/index.html")
+        self.assertEqual(hub.count(chip("수행업무")), 1); self.assertIn("법률 자문이 아닙니다", self.main_show("column/test-o/index.html"))
+        # 확인한 뒤 그림만 바뀌어도 확인이 풀린다
+        d = self.draft("test-p", "2027-01-08", category="사례", capture="판결문 캡처"); put(d, png()); self.ok(d)
+        put(os.path.join(self.q, "test-p"), png(chunk(b"sRGB", b"\0"))); self.pushq(); slug, rows, _ = self.run_ci("2027-01-08")
+        self.assertIsNone(slug); self.assertIn("바뀜", [r for r in rows if r[0] == "test-p"][0][2])
+
     def test_go_live_retries_then_reports(self):
         self.ok(self.draft("test-k", "2027-01-05")); self.run_ci("2027-01-05"); builds, state = [], {"up": False}
         self.cs.request_build = lambda: builds.append(1); self.cs.time.sleep, real = (lambda s: None), self.cs.time.sleep

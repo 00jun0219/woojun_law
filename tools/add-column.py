@@ -33,7 +33,7 @@ THUMB_TONE = {"형사": "criminal", "민사": "civil", "부동산": "realestate"
 def thumb(slug):
     page = read(f"column/{slug}/index.html")
     m = re.search(r'<meta property="og:image" content="https://chung-mu\.com(/column/' + re.escape(slug) + r'/[^"]+)"', page)
-    if m:
+    if m and not m.group(1).endswith("/capture.png"):      # 판결문 캡처는 글 안에서만 보이고 홈에는 분야 이름을 쓴다
         return f'        <div class="hc-thumb"><img src="{m.group(1)}" alt="" loading="lazy" /></div>\n'
     post = next((x for x in jsonld(page)["@graph"] if x["@type"] in ("BlogPosting", "NewsArticle")), {})
     sec = post.get("articleSection", "칼럼")
@@ -96,7 +96,10 @@ def check():
     print("feed items =", n)
 
 
-def add(slug, title, excerpt, excerpt_short, date):
+BADGE = {"칼럼": "cat-column", "사례": "cat-case", "수행업무": "cat-case"}
+
+
+def add(slug, title, excerpt, excerpt_short, date, category="칼럼"):
     url = f"https://chung-mu.com/column/{slug}/"
     dot = date.replace("-", ".")
     assert os.path.exists(os.path.join(ROOT, "column", slug, "index.html")), "칼럼 페이지가 없음"
@@ -105,13 +108,18 @@ def add(slug, title, excerpt, excerpt_short, date):
     # 1) 허브: 카드 + ItemList (반드시 "@type": "ItemList" 뒤의 itemListElement에만 삽입)
     s = read(HUB)
     assert url not in s, "이미 등록됨"
-    card = (f'      <a class="post-card reveal" href="/column/{slug}/" data-category="칼럼">\n'
-            f'        <div class="post-card-top">\n          <span class="cat-badge cat-column">칼럼</span>\n'
+    card = (f'      <a class="post-card reveal" href="/column/{slug}/" data-category="{category}">\n'
+            f'        <div class="post-card-top">\n          <span class="cat-badge {BADGE[category]}">{category}</span>\n'
             f'          <span class="post-card-date">{dot}</span>\n        </div>\n'
             f'        <div class="post-card-title">{title}</div>\n'
             f'        <div class="post-card-excerpt">{excerpt}</div>\n'
             f'        <div class="post-card-more">자세히 보기 →</div>\n      </a>\n')
     s = s.replace("      <!-- POSTS: 최신순 -->\n", "      <!-- POSTS: 최신순 -->\n" + card, 1)
+    # 목록 위 분류 단추: 그 분류의 첫 글이 올라갈 때 '사례' 뒤에 만든다
+    if f"filterPosts('{category}'" not in s:
+        after = """      <button class="filter-chip" onclick="filterPosts('사례', this)">사례</button>\n"""
+        assert s.count(after) == 1, "분류 단추 자리를 못 찾음"
+        s = s.replace(after, after + after.replace("사례", category))
     a = s.index('"@type": "ItemList"')
     b = s.index('"itemListElement": [\n', a) + len('"itemListElement": [\n')
     c = s.index("\n          ]", b)
@@ -131,7 +139,7 @@ def add(slug, title, excerpt, excerpt_short, date):
     home_title = head + (f'<span class="hc-sub"> ― {sub}</span>' if sep else "")
     cards = re.findall(r'      <a class="hc-card[^\n]*\n(?:.*?\n)*?      </a>\n', s[st:en])
     new = (f'      <a class="hc-card reveal" href="/column/{slug}/">\n' + thumb(slug) + '        <div class="hc-card-top">\n'
-           f'          <span class="hc-badge">칼럼</span>\n          <span class="hc-date">{dot}</span>\n        </div>\n'
+           f'          <span class="hc-badge">{category}</span>\n          <span class="hc-date">{dot}</span>\n        </div>\n'
            f'        <div class="hc-title">{home_title}</div>\n        <div class="hc-excerpt">{excerpt_short}</div>\n'
            f'        <div class="hc-more">자세히 보기 →</div>\n      </a>\n')
     kept = [new] + cards[:3]

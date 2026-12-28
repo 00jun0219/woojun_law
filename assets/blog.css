@@ -247,6 +247,22 @@ main.page > article {
   word-break: normal;
   text-align: justify;
 }
+/* 본문 표와 판결문 캡처(2027-01 사례·수행업무) */
+.post-body table { width: 100%; max-width: 640px; border-collapse: collapse; border-top: 1.5px solid var(--charcoal); }
+.post-body th, .post-body td {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  color: #2c2c2c;
+  line-height: 1.65;
+  text-align: left;
+  vertical-align: top;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  padding: 0.7rem 0.9rem 0.7rem 0;
+  border-bottom: 1px solid var(--beige-dark);
+}
+.post-body th { font-weight: 700; color: var(--charcoal); }
+.post-body p > img { display: block; width: 100%; height: auto; }
 .post-body strong { font-weight: 700; color: var(--charcoal); }
 .post-body a { color: var(--terracotta); text-decoration: underline; text-underline-offset: 3px; }
 .post-body blockquote {
@@ -384,5 +400,8 @@ main.page > article { border: 0; border-radius: 20px; box-shadow: none; }
   .post-body, .post-body p, .post-body li, .post-card-excerpt, .qa-a { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; letter-spacing: 0; }
   /* 모바일 본문 왼쪽 맞춤(2026-12-28 사용자): 양쪽 맞춤의 낱말 잘림·띄어쓰기 벌어짐 방지. 긴 영문·주소·사건번호는 넘치면 줄바꿈 */
   .post-body p, .post-body li, .post-body blockquote, .qa-a { text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+  .post-body td { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; }
+  .post-body th { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
+  .post-body th, .post-body td { font-size: 0.9rem; padding-right: 0.6rem; }
   .post-body strong, .post-body b, .qa-a strong { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
 }

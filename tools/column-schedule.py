@@ -10,8 +10,8 @@
 #   status  --queue Q                          대기열 목록과 각 원고의 상태
 #   ci                                         GitHub Actions 전용: 고르기, 올리기, 재배포 요청, 반영 확인, 색인 알림
 #
-# 원고폴더 = <slug>/meta.json + <slug>/body.html (글만. 화면은 올리는 날의 기존 칼럼 디자인을 그대로 쓴다)
-# 확인 기록 = <slug>/approval.json: meta와 body 전체의 SHA-256. 글자 하나, 날짜 하나만 바뀌어도 확인이 풀린다.
+# 원고폴더 = <slug>/meta.json + <slug>/body.html (+ 판결문 캡처가 있으면 <slug>/capture.png) (글만. 화면은 올리는 날의 기존 칼럼 디자인을 그대로 쓴다)
+# 확인 기록 = <slug>/approval.json: meta와 body(캡처가 있으면 그림까지) 전체의 SHA-256. 글자 하나, 날짜 하나만 바뀌어도 확인이 풀린다.
 import argparse, contextlib, datetime, hashlib, html, importlib.util, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time
 import urllib.error, urllib.request
 from html.parser import HTMLParser
@@ -26,10 +26,13 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 SECTIONS = ("형사", "민사", "부동산", "가사·상속", "엔터테인먼트·IP")
 TEXT = ("title", "crumb", "desc", "og", "tw", "keywords", "hub", "home", "llms", "disc", "cta_h", "cta_p")
 KEYS = set(TEXT) | {"date", "section", "faq", "related"}
+OPTIONAL = {"category", "capture"}               # 없으면 칼럼, 그림 없음. capture는 그림 설명(alt)이고 파일은 capture.png
+CATEGORIES = {"칼럼": "cat-column", "사례": "cat-case", "수행업무": "cat-case"}
+CAPTURE, CAPTURE_MAX = "capture.png", 1_000_000
 # 변호사업무광고규정에서 문제 되기 쉬운 표현. 걸리면 변호사가 문맥을 보고 정한다(예: '같은 항 전문'은 괜찮음).
 AD_TERMS = ("전문", "최고", "유일", "최상", "1위", "승소율", "성공률", "석방률", "100%", "100퍼센트",
             "무조건", "보장", "전관")
-BLOCK, INLINE = {"h2", "p", "ul", "ol", "li", "blockquote", "strong", "br", "a"}, {"strong", "br", "a"}
+BLOCK, INLINE = {"h2", "p", "ul", "ol", "li", "blockquote", "strong", "br", "a", "table", "tr", "th", "td"}, {"strong", "br", "a"}
 
 
 class Problem(Exception):
@@ -63,10 +66,11 @@ class Checker(HTMLParser):
         elif attrs: raise Problem(f"<{tag}>에 속성을 넣을 수 없음")
         if tag == "br": self.out.append("\n"); return
         self.stack.append(tag)
-        self.out.append({"h2": "\n\n## ", "p": "\n\n", "blockquote": "\n\n> ", "li": "\n- "}.get(tag, ""))
+        self.out.append({"h2": "\n\n## ", "p": "\n\n", "blockquote": "\n\n> ", "li": "\n- ", "table": "\n", "tr": "\n|", "th": " ", "td": " "}.get(tag, ""))
 
     def handle_endtag(self, tag):
         if tag == "br" or not self.stack or self.stack.pop() != tag: raise Problem(f"태그 짝이 맞지 않음: </{tag}>")
+        if tag in ("th", "td"): self.out.append(" |")
 
     def handle_data(self, d): self.out.append(re.sub(r"\s+", " ", d) if d.strip() or "\n" not in d else "")
     def handle_comment(self, d): raise Problem("본문에 주석을 넣을 수 없음")
@@ -80,6 +84,14 @@ def check_html(s, allowed):
     return re.sub(r"\n{3,}", "\n\n", "".join(c.out)).strip(), c.links
 
 
+def png_ok(b):
+    """PNG이고, 촬영 정보나 글자 메모 같은 덧붙은 정보가 없는지."""
+    if b[:8] != b"\x89PNG\r\n\x1a\n" or len(b) > CAPTURE_MAX: return False
+    i, kinds = 8, set()
+    while i + 8 <= len(b): kinds.add(b[i + 4:i + 8]); i += 12 + int.from_bytes(b[i:i + 4], "big")
+    return i == len(b) and kinds <= {b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS", b"sRGB", b"gAMA", b"pHYs", b"caBX"}   # caBX: 콘텐츠 출처 표시(C2PA)
+
+
 def load(folder):
     folder = os.path.abspath(folder)
     slug = os.path.basename(folder)
@@ -87,12 +99,16 @@ def load(folder):
     try:
         m, body = json.loads(rd(folder, "meta.json")), rd(folder, "body.html").strip()
     except (OSError, ValueError) as e: raise Problem(f"원고를 읽을 수 없음: {e}")
-    if not isinstance(m, dict) or set(m) != KEYS: raise Problem(f"meta.json 항목이 맞지 않음: {sorted(set(m) ^ KEYS)}")
-    for k in TEXT:
+    if not isinstance(m, dict) or set(m) - OPTIONAL != KEYS: raise Problem(f"meta.json 항목이 맞지 않음: {sorted((set(m) - OPTIONAL) ^ KEYS)}")
+    for k in TEXT + (("capture",) if "capture" in m else ()):
+        if k == "disc" and m[k] == "": continue                # 빈 칸이면 글 끝의 ※ 안내를 넣지 않는다
         if not isinstance(m[k], str) or not m[k].strip() or re.search(r'[<>"\\\r\n]', m[k]):
             raise Problem(f"{k}: 비어 있거나 쓸 수 없는 글자가 있음(곧은 따옴표, 꺾쇠, 역슬래시, 줄바꿈)")
     try: datetime.datetime.strptime(m["date"], "%Y-%m-%d"); assert len(m["date"]) == 10
     except (TypeError, ValueError, AssertionError): raise Problem("date는 YYYY-MM-DD")
+    if m.get("category", "칼럼") not in CATEGORIES: raise Problem(f"category는 {tuple(CATEGORIES)} 중 하나")
+    pic = os.path.join(folder, CAPTURE)
+    if ("capture" in m) != os.path.exists(pic): raise Problem("capture 설명과 capture.png는 둘 다 있거나 둘 다 없어야 함")
     if m["section"] not in SECTIONS: raise Problem(f"section은 {SECTIONS} 중 하나")
     for k in ("faq", "related"):
         if not isinstance(m[k], list) or not all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and y.strip() for y in x) for x in m[k]):
@@ -105,8 +121,13 @@ def load(folder):
     for h, t in m["related"]:
         if not re.fullmatch(r'/[^\s"<>]*', h) or re.search(r'[<>"\\\r\n]', t): raise Problem(f"관련 글 링크가 잘못됨: {h}")
         links.append(h)
-    canon = json.dumps([slug, m, body.replace("\r\n", "\n")], ensure_ascii=False, sort_keys=True)
-    d = {"slug": slug, "m": m, "body": body, "text": text, "links": links, "sha": hashlib.sha256(canon.encode()).hexdigest()}
+    canon = [slug, m, body.replace("\r\n", "\n")]
+    if "capture" in m:
+        with open(pic, "rb") as f: b = f.read()
+        if not png_ok(b): raise Problem("capture.png는 1MB 이하이고 덧붙은 정보가 없는 PNG여야 함")
+        canon.append(hashlib.sha256(b).hexdigest())
+    canon = json.dumps(canon, ensure_ascii=False, sort_keys=True)
+    d = {"slug": slug, "folder": folder, "m": m, "body": body, "text": text, "links": links, "sha": hashlib.sha256(canon.encode()).hexdigest()}
     if "법률사무소 청하" in public_text(d): raise Problem("예전 사무소 이름이 들어 있음")
     return d
 
@@ -117,8 +138,12 @@ def public_text(d):
     faq = "\n\n".join(f"Q. {q}\n{check_html(a, INLINE)[0]}" for q, a in m["faq"])
     links = "\n".join(f"- {t} ({h})" for h, t in m["related"])
     wd = "월화수목금토일"[datetime.date.fromisoformat(m["date"]).weekday()]
-    return (f"[올라갈 날짜] {m['date']} ({wd}) 오전\n[분야] {m['section']}\n[제목] {m['title']}\n\n{d['text']}\n\n## 자주 묻는 질문\n\n{faq}\n\n"
-            f"※ {DISC.format(m['disc'])}\n\n[맨 아래 안내] {m['cta_h']}\n{m['cta_p']}\n\n[관련 글]\n{links}\n\n"
+    kind = "".join(f"\n[분류] {m[k]}" for k in ("category",) if k in m)
+    pic = f"[맨 앞 그림] {CAPTURE}: {m['capture']}\n\n" if "capture" in m else ""
+    faq = f"## 자주 묻는 질문\n\n{faq}\n\n" if m["faq"] else ""
+    disc = f"※ {DISC.format(m['disc'])}\n\n" if m["disc"] else ""
+    return (f"[올라갈 날짜] {m['date']} ({wd}) 오전\n[분야] {m['section']}{kind}\n[제목] {m['title']}\n\n{pic}{d['text']}\n\n{faq}{disc}"
+            f"[맨 아래 안내] {m['cta_h']}\n{m['cta_p']}\n\n[관련 글]\n{links}\n\n"
             f"[목록 요약] {m['hub']}\n[홈 요약] {m['home']}\n[검색 결과 설명] {m['desc']}\n[공유할 때 설명] {m['og']}\n[트위터 설명] {m['tw']}\n"
             f"[검색어] {m['keywords']}\n[페이지 위치 표시] {m['crumb']}\n[AI 검색용 요약] {m['llms']}\n[본문 속 링크] {', '.join(d['links'])}")
 
@@ -160,13 +185,23 @@ def render(root, d, date):
                       ('property="og:title"', m["title"]), ('property="og:description"', m["og"]), ('property="og:url"', url),
                       ('property="article:published_time"', date), ('name="twitter:title"', m["title"]), ('name="twitter:description"', m["tw"])):
         sub(rf'<meta {attr} content="[^"]*"', f'<meta {attr} content="{e(val)}"')
+    cat = m.get("category", "칼럼")
+    if cat != "칼럼":
+        sub(r'<meta property="article:section" content="[^"]*"', f'<meta property="article:section" content="{cat}"')
+        sub(r'<span class="cat-badge cat-column">칼럼</span>', f'<span class="cat-badge {CATEGORIES[cat]}">{cat}</span>')
+    image = f"{SITE}/최우준변호사.jpg"
+    if "capture" in m:
+        image = f"{url}{CAPTURE}"
+        for attr in ('property="og:image"', 'name="twitter:image"'): sub(rf'<meta {attr} content="[^"]*"', f'<meta {attr} content="{image}"')
     sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{url}"')
     sub(r'(<nav class="breadcrumb"(?:(?!</nav>).)*<span>)[^<]*(</span>\s*</nav>)', lambda g: g[1] + e(m["crumb"]) + g[2])
     sub(r'<time datetime="[^"]*">[^<]*</time>', f'<time datetime="{date}">{y}년 {mo}월 {dd}일</time>')
     sub(r'<h1 class="article-title">.*?</h1>', f'<h1 class="article-title">{e(m["title"])}</h1>')
     faq = "\n".join(f"        <p><strong>Q. {e(q)}</strong><br>{a}</p>" for q, a in m["faq"])
-    body = ("        " + d["body"] + "\n\n" + (f"        <h2>자주 묻는 질문</h2>\n{faq}\n\n" if faq else "")
-            + '        <p style="margin-top:2.5rem; font-size:0.86rem; color:var(--warm-gray-light);">※ ' + DISC.format(e(m["disc"])) + "</p>\n")
+    pic = f'        <p><img src="/column/{d["slug"]}/{CAPTURE}" alt="{e(m["capture"])}" width="1200" height="1200" /></p>\n\n' if "capture" in m else ""
+    disc = '        <p style="margin-top:2.5rem; font-size:0.86rem; color:var(--warm-gray-light);">※ ' + DISC.format(e(m["disc"])) + "</p>\n" if m["disc"] else ""
+    body = (pic + "        " + d["body"] + "\n\n" + (f"        <h2>자주 묻는 질문</h2>\n{faq}\n\n" if faq else "")
+            + disc)
     sub(r'(<div class="post-body">\n).*?(      </div>\s*<!-- CTA -->)', lambda g: g[1] + body + g[2])
     sub(r'(<div class="post-cta">\s*)<h3>.*?</h3>(\s*)<p>.*?</p>', lambda g: f"{g[1]}<h3>{e(m['cta_h'])}</h3>{g[2]}<p>{e(m['cta_p'])}</p>")
     rel = "\n".join(f'          <a href="{h}">{e(t)}</a>' for h, t in m["related"])
@@ -175,7 +210,7 @@ def render(root, d, date):
     graph = [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]},
         {"@type": "BlogPosting", "@id": url + "#article", "headline": m["title"], "description": m["desc"], "inLanguage": "ko-KR",
-         "datePublished": date, "dateModified": date, "image": f"{SITE}/최우준변호사.jpg", "url": url, "mainEntityOfPage": url,
+         "datePublished": date, "dateModified": date, "image": image, "url": url, "mainEntityOfPage": url,
          "articleSection": m["section"], "keywords": m["keywords"],
          "author": {"@id": f"{SITE}/#choiwoojun"}, "publisher": {"@id": f"{SITE}/#attorney"}}]
     if m["faq"]:
@@ -197,12 +232,13 @@ def register(root, d, date):
     sa.run(root)                     # CSS를 고치고 버전을 안 바꾼 페이지가 있으면 함께 맞춘다
     os.makedirs(os.path.join(root, "column", slug))
     wr(page, root, "column", slug, "index.html")
+    if "capture" in m: shutil.copyfile(os.path.join(d["folder"], CAPTURE), os.path.join(root, "column", slug, CAPTURE))
     spec = importlib.util.spec_from_file_location("add_column", os.path.join(root, "tools", "add-column.py"))
     ac = importlib.util.module_from_spec(spec); spec.loader.exec_module(ac)
-    ac.add(slug, m["title"], m["hub"], m["home"], date)      # 끝에 스스로 점검(--check)까지 한다
+    ac.add(slug, m["title"], m["hub"], m["home"], date, m.get("category", "칼럼"))      # 끝에 스스로 점검(--check)까지 한다
     s, mark = rd(root, "llms.txt"), f"목록: {SITE}/column/\n"
     if s.count(mark) != 1: raise Problem("llms.txt에서 칼럼 목록 자리를 못 찾음")
-    wr(s.replace(mark, f"{mark}- [칼럼] {m['title']} {m['llms']} ― {SITE}/column/{slug}/\n"), root, "llms.txt")
+    wr(s.replace(mark, f"{mark}- [{m.get('category', '칼럼')}] {m['title']} {m['llms']} ― {SITE}/column/{slug}/\n"), root, "llms.txt")
     for f in ("index.html", "column/index.html", "sitemap.xml", "feed.xml", "llms.txt"):
         if f"/column/{slug}/" not in rd(root, f): raise Problem(f"{f}에 새 칼럼이 들어가지 않음")
     with io.open(os.path.join(root, LOG), "a", encoding="utf-8", newline="\n") as f: f.write(f"{date} {slug}\n")
@@ -352,7 +388,8 @@ def approve(folder, queue, code, ad_ok):
             raise Problem(f"같은 날짜에 이미 {x}가 있음(하루 한 편)")
     dst = os.path.join(queue, d["slug"]); os.makedirs(dst, exist_ok=True)
     if os.path.abspath(folder) != os.path.abspath(dst):
-        for f in ("meta.json", "body.html"): shutil.copyfile(os.path.join(folder, f), os.path.join(dst, f))
+        for f in ("meta.json", "body.html") + ((CAPTURE,) if "capture" in d["m"] else ()): shutil.copyfile(os.path.join(folder, f), os.path.join(dst, f))
+        if "capture" not in d["m"] and os.path.exists(os.path.join(dst, CAPTURE)): os.remove(os.path.join(dst, CAPTURE))
     wr(json.dumps({"sha256": d["sha"], "date": d["m"]["date"], "approved_at": now().isoformat(timespec="minutes"), "ad_ok": sorted(ad_ok)},
                   ensure_ascii=False, indent=2) + "\n", dst, "approval.json")
     print(f"예약함: {d['m']['date']} {d['m']['title']}")
