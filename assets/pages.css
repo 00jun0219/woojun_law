@@ -1,0 +1,66 @@
+/* 소개(about.html)·업무분야(services.html) — 2026-12 리뉴얼: 홈과 같은 기준
+   (각 페이지 인라인 <style> 뒤에 불러와 덮어씀. 본문 구조는 그대로) */
+nav#main-nav { background: rgba(247,245,240,0.97); box-shadow: 0 1px 0 #E7E2D9; height: 80px; }
+.sub-hero { background: #4E4740; margin: 96px 24px 0; padding: 4.5rem 5% 4.25rem; border-radius: 28px; }
+.sub-hero::before { display: none; }
+.sub-hero h1 { font-family: 'Song Myung', serif; font-weight: 400; letter-spacing: 0.02em; }
+.sub-hero p { color: #D9D1C5; }
+.section-label { color: #8A847C; letter-spacing: 0.18em; }
+.section-heading, .band-heading, .cta-heading { font-family: 'Song Myung', serif; font-weight: 400; letter-spacing: 0.02em; }
+.value-title, .detail-title { font-family: 'Noto Serif KR', serif; font-weight: 600; }
+/* 소개 */
+.about-philosophy, .value-box { border: 0; border-radius: 20px; }
+.about-sign { font-family: 'Song Myung', serif; font-weight: 400; color: #4E4740; }
+.profile-photo-frame::before, .band-photo-frame::before { display: none; }
+.profile-photo, .band-photo { border-radius: 20px; }
+.credential-dot { display: none; }
+.credential-item { gap: 0; }
+.credential-text { font-family: 'Noto Serif KR', serif; }
+.contact { background: #4E4740; margin: 0 24px 96px; border-radius: 28px; }
+.contact .section-label, .contact-label { color: #BFB6AB; }
+.contact-icon { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #F7F5F0; }
+.map-box { border-radius: 18px; filter: none; }
+/* 업무분야 */
+.detail-card { border: 0; border-top: 0; border-radius: 20px; }
+.detail-icon { background: #EFEBE4; border-radius: 50%; }
+.detail-list { border-top-style: solid; border-top-color: #E1DBD1; }
+.detail-list li::before { content: '·'; color: #4E4740; }
+.attorney-band { background: transparent; }
+.band-btn { border-radius: 999px; }
+.cta-section { background: #4E4740; margin: 0 24px 96px; border-radius: 28px; }
+.btn-white { color: #4E4740; border-radius: 999px; font-weight: 600; }
+@media (max-width: 760px) {
+  nav#main-nav { height: 60px; }
+  .sub-hero { margin: 72px 16px 0; padding: 40px 22px 42px; border-radius: 18px; text-align: left; }
+  .sub-hero h1 { font-size: 28px; line-height: 1.4; }
+  .sub-hero p { margin: 0; max-width: none; }
+  section { padding: 64px 16px; }
+  .section-label { display: none; }
+  .section-heading { text-align: left; font-size: 28px; margin-bottom: 20px; }
+  .about-philosophy { background: none; padding: 0; border-radius: 0; margin-bottom: 40px; }
+  .about-sign { text-align: left; }
+  .profile-photo-frame { max-width: none; }
+  .profile-photo { height: auto; aspect-ratio: 4 / 4.4; border-radius: 18px; }
+  .credential-item { padding: 14px 0; }
+  .credential-item:first-child { padding-top: 14px; border-top: 1px solid #E1DBD1; }
+  .credential-item:last-child { border-bottom: 1px solid #E1DBD1; }
+  .values-grid, .services-grid { gap: 0; border-top: 1px solid #E1DBD1; }
+  .value-box, .detail-card { background: none; border-radius: 0; padding: 18px 0; text-align: left; border-bottom: 1px solid #E1DBD1; }
+  .value-box:hover, .detail-card:hover { transform: none; box-shadow: none; }
+  .value-icon, .detail-icon { display: none; }
+  .detail-header { margin-bottom: 8px; }
+  .detail-title { font-size: 18px; }
+  .detail-desc { margin-bottom: 12px; }
+  .detail-list { border-top: 0; padding-top: 0; }
+  .contact { margin: 0 16px 64px; border-radius: 18px; padding: 40px 22px; }
+  .contact .section-heading { color: #fff; }
+  .attorney-band { padding: 64px 16px; }
+  .band-inner { text-align: left; }
+  .band-photo-frame { max-width: none; display: block; }
+  .band-photo { max-width: none; height: auto; aspect-ratio: 4 / 4.4; }
+  .band-label { display: none; }
+  .band-desc { margin-left: 0; }
+  .band-btn { border: 0; border-radius: 0; padding: 0 0 3px; border-bottom: 1px solid currentColor; font-weight: 600; }
+  .cta-section { margin: 0 16px 64px; border-radius: 18px; padding: 40px 22px; text-align: left; }
+  .btn-white { box-shadow: none; }
+}

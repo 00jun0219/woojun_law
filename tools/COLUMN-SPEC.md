@@ -11,6 +11,7 @@
 - 제도 총론형 → `column/juvenile-protection-cases/index.html`
 
 헤더 nav / 모바일 메뉴 / footer / float-btns / 상담 모달 / 폰트·CSS 인클루드 / `<head>`의 `/assets/analytics.js`(GA4)는 **100% 동일**하다. 손대지 말고 그대로 둔다.
+(2026-12 리뉴얼 이전 원본을 복제했다면 `python tools/sync-shell.py column/<slug>/index.html`로 글꼴 링크·theme-color·전화 버튼을 새 셸에 맞춘다.)
 
 ## 1. 바꿔야 하는 것 (빠짐없이)
 
