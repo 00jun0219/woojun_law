@@ -295,3 +295,11 @@ img{max-width:100%}
   .card,.hc-card,.yt .th img{transition:none}
   .hero-media video{display:none}
 }
+
+/* PC에서 오른쪽에 떠 있는 버튼(폭 68px, 오른쪽 32px)과 본문이 겹치지 않게 본문 폭을 줄인다 */
+@media (min-width:1181px){
+  .wrap,.ftin{max-width:min(1240px,calc(100vw - 152px))}
+}
+@media (min-width:1181px) and (max-width:1340px){
+  .wayin{padding-left:100px;padding-right:100px}
+}

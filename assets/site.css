@@ -422,3 +422,8 @@ footer { background: #3A342F; padding: 3.5rem max(5%, 20px) 3.25rem; }
   .float-consult, .float-consult:hover { background: var(--terracotta); color: #F7F5F0; box-shadow: none; }
 }
 :focus-visible { outline-color: var(--terracotta); }
+
+/* PC에서 오른쪽에 떠 있는 버튼(폭 68px, 오른쪽 32px)과 본문·바닥글이 겹치지 않게 */
+@media (min-width: 1181px) {
+  .footer-inner { max-width: min(1240px, calc(100vw - 240px)); }
+}
