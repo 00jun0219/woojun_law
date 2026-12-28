@@ -1,7 +1,7 @@
 /* 홈(index.html) 전용 스타일 — 2026-12 리뉴얼 */
 :root{
   color-scheme:light only; /* 휴대폰 브라우저의 강제 어두운 화면 끄기 */
-  --bg:#F7F5F0; --ink:#1B1C1B; --body:#57534E; --sub:#6B665F; --muted:#8A847C;
+  --bg:#F7F5F0; --ink:#1B1C1B; --body:#57534E; --sub:#5A554F; --muted:#736D66; /* 밝은 바탕에서 글자 대비 4.5:1 이상(2026-12 검토) */
   --line:#E1DBD1; --line2:#E4DFD6; --brown:#4E4740; --brown-d:#3A342F; --dark:#2B2622;
 }
 *{box-sizing:border-box}
@@ -306,7 +306,7 @@ img{max-width:100%}
 
 /* ===== 스크롤 효과 (home.js가 켬. 스크립트가 없거나 '동작 줄이기'면 아래는 하나도 적용되지 않음) ===== */
 /* 1) 차분하게 떠오르기: 첫 화면 아래 요소에만 .rv를 붙인다 */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 /* 2) 첫 화면: 내려가면 상자가 살짝 작아지고 영상은 반대로 다가온다 */
 .fx .topbox{transform-origin:50% 0;will-change:transform}
@@ -314,7 +314,7 @@ img{max-width:100%}
 /* 3) '사건을 맡으면 이렇게 합니다': 화면에 멈춘 채 세 문장이 하나씩 켜진다 */
 .fx-pin{position:relative}
 .fx-pin .waybox{position:sticky;top:var(--pin-top,96px)}
-.fx-step .col{opacity:.22;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fx-step .col{opacity:.5;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
 .fx-step .col.on{opacity:1;transform:none}
 .fx-step .rule{transform-origin:50% 50%;transform:scaleX(var(--p,0));transition:transform .2s linear}
 /* 4) 소개 사진: 액자 안에서 사진이 천천히 움직인다 */
@@ -334,4 +334,49 @@ img{max-width:100%}
   .pa .d,.hc-excerpt,.lead,.step p,.way .col p,.faq details p,.loc .tr,.yt .tt{font-family:'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;line-height:1.75}
   .pa .d strong,.lead strong,.faq details p strong,.way .col p strong{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;font-weight:600}
   .band{font-weight:500;letter-spacing:-.005em}
+}
+
+/* ===== 2026-12 검토 반영(미리보기) ===== */
+/* 따라오는 얇은 머리글: PC는 88px 머리글이 위로 24px 접혀 64px만 남는다(높이를 바꾸지 않아 화면이 밀리지 않음) */
+#main-nav{position:sticky;top:-24px;z-index:40;background:var(--bg);transition:box-shadow .25s}
+#main-nav .hd{transition:transform .25s}
+#main-nav.sc{box-shadow:0 1px 0 var(--line)}
+#main-nav.sc .hd{transform:translateY(12px)}
+html{scroll-padding-top:80px}
+/* 첫 화면 이름 위 지역 줄 */
+.hero-org{margin:0 0 14px;font-size:15px;font-weight:500;letter-spacing:.14em;color:#CFC6BA}
+/* 첫 화면 상담 버튼·대표전화(PC) */
+.hero-cta{display:flex;align-items:center;gap:22px;margin-top:30px}
+.hbtn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:#F7F5F0;color:var(--brown-d);font-size:15.5px;font-weight:600;transition:background .2s}
+.hbtn:hover{background:#fff}
+.htel{font-size:16px;font-weight:500;color:#E9E4DC;letter-spacing:.02em;border-bottom:1px solid rgba(233,228,220,.5);padding-bottom:2px}
+.htel:hover{color:#fff;border-color:#fff}
+.mnav .mcta{display:none}
+@media (max-width:760px){
+  #main-nav{top:0}
+  #main-nav.sc .hd{transform:none}
+  html{scroll-padding-top:68px}
+  .hero-org{margin:0 0 8px;font-size:12.5px;letter-spacing:.12em;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
+  .hero-cta{display:none}
+  .mnav .mcta{display:flex;align-items:center;justify-content:center;height:50px;margin:10px 0 16px;border:0;border-radius:14px;background:var(--brown);color:#F7F5F0;font-weight:600}
+  .mnav a:nth-last-child(2){border-bottom:0}
+}
+/* 상담 칸: 네이버 방문 예약만 진하게, 전화번호는 조금 크고 진하게 */
+.ct.pri{background:var(--brown);color:#F7F5F0}
+.ct.pri .ar{border-color:rgba(247,245,240,.35);color:#F7F5F0}
+.ct.pri:hover .ar{background:#F7F5F0;color:var(--brown);border-color:#F7F5F0}
+.ct .n{font-size:18px;font-weight:600;color:var(--ink)}
+/* 최근 칼럼 날짜 */
+.hc-card-top{display:block;position:absolute;top:34px;right:32px}
+.hc-card-top .hc-badge{display:none}
+.hc-date{font-size:13.5px;color:var(--muted);letter-spacing:.02em}
+/* 주소 복사 */
+.adrow{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.cpy{margin-top:28px;height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--brown);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.cpy:hover{background:var(--brown);color:#F7F5F0}
+@media (max-width:760px){
+  .hc-card-top{top:16px;right:0}
+  .hc-date{font-size:12.5px}
+  .adrow{gap:10px}
+  .cpy{margin-top:18px;height:32px;font-size:13px}
 }

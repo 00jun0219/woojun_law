@@ -435,3 +435,7 @@ footer { background: #3A342F; padding: 3.5rem max(5%, 20px) 3.25rem; }
   .nav-logo .accent, .footer-logo .accent { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
   h1, h2, h3 { letter-spacing: -0.025em; }
 }
+
+/* 2026-12 검토 반영(미리보기): 하위 페이지 머리글도 내려가면 얇게(PC 80px → 64px, 고정이라 본문은 밀리지 않음) */
+#main-nav { transition: height 0.25s ease, background 0.4s ease, box-shadow 0.4s ease; }
+@media (min-width: 761px) { nav#main-nav.scrolled { height: 64px; } }

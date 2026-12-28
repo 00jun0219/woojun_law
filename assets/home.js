@@ -12,6 +12,14 @@
     });
   }
 
+  // 오시는 길: 주소 복사
+  var cpy = document.querySelector('.cpy');
+  if (cpy) cpy.addEventListener('click', function () {
+    var t = cpy.getAttribute('data-copy'), done = function () { cpy.textContent = '복사했습니다'; setTimeout(function () { cpy.textContent = '주소 복사'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    function fallback() { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(a); }
+  });
+
   // 첫 화면 영상: 정지 화면을 먼저 보여 주고, 움직임 줄이기·데이터 절약이면 영상을 붙이지 않는다.
   var box = document.querySelector('[data-hero]');
   if (!box) return;
@@ -110,6 +118,10 @@
       }
     }
   }
+  // 머리글: 조금 내려가면 얇게(기준을 두 개 두어 경계에서 깜빡이지 않게)
+  var nav = document.getElementById('main-nav');
+  function navState() { if (!nav) return; var y = window.scrollY; if (y > 60) nav.classList.add('sc'); else if (y < 20) nav.classList.remove('sc'); }
+  window.addEventListener('scroll', navState, { passive: true }); navState();
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', function () {
