@@ -18,23 +18,24 @@
 
 /* ===== TOKENS ===== */
 :root {
-  --cream: #F5F0E8;
-  --beige: #EFECE5;
-  --beige-dark: #E4DFD5;
-  --terracotta: #A85634;
-  --terracotta-dark: #8F4629;
-  --terracotta-bright: #C4704A; /* 큰 글씨·장식 전용 (작은 글씨엔 --terracotta) */
-  --terracotta-light: #E8906A;
-  --terracotta-pale: #F5E6DC;
-  --dark-green: #2D4A3E;
-  --charcoal: #1C1C1C;
-  --warm-gray: #6B6560;
+  /* 2026-12 리뉴얼: 홈(assets/home.css)과 같은 미색·갈색 톤. 옛 이름은 그대로 두고 값만 바꿈 */
+  --cream: #F7F5F0;
+  --beige: #EFEBE4;
+  --beige-dark: #E1DBD1;
+  --terracotta: #4E4740;        /* 강조(버튼·배지) — 갈색 */
+  --terracotta-dark: #3A342F;
+  --terracotta-bright: #6B5E52; /* 큰 글씨·장식 */
+  --terracotta-light: #BFB6AB;
+  --terracotta-pale: #ECE6DD;
+  --dark-green: #4E4740;        /* 옛 초록 띠 → 갈색 */
+  --charcoal: #1B1C1B;
+  --warm-gray: #6B665F;
   --warm-gray-light: #716A65;
   --white: #FFFFFF;
-  --serif: Georgia, 'Pretendard Variable', serif;
-  --display: 'GANGWONSTATE', 'Nanum Myeongjo', serif;
-  --sans: 'Pretendard Variable', Pretendard, 'Nanum Gothic', sans-serif;
-  --body: 'Pretendard Variable', Pretendard, 'Nanum Gothic', sans-serif;
+  --serif: 'Noto Serif KR', Georgia, serif;
+  --display: 'Song Myung', 'Noto Serif KR', serif;
+  --sans: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --body: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
 }
 
 /* ===== RESET & BASE ===== */
@@ -358,3 +359,62 @@ footer { background: var(--charcoal); padding: 3rem 5%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
+
+/* ===================================================================
+   2026-12 리뉴얼 셸 — 홈(index.html)과 머리글·바닥글·빠른 상담을 맞춤
+   (위 규칙 위에 덮어씀. 페이지 본문 구조·클래스는 그대로)
+   =================================================================== */
+body { word-break: keep-all; }
+#main-nav { height: 80px; padding: 0 max(5%, 28px); }
+#main-nav.scrolled { background: rgba(247,245,240,0.97); box-shadow: 0 1px 0 #E7E2D9; }
+.nav-logo { font-family: 'Song Myung', serif; font-weight: 400; font-size: 1.8rem; letter-spacing: 0.04em; gap: 0; }
+.nav-logo-mark, .footer-logo-mark { display: none; }
+.nav-logo-name, .footer-logo-name { display: inline-flex; align-items: baseline; gap: 0.6rem; }
+.nav-logo .accent, .footer-logo .accent { font-family: 'Noto Serif KR', serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.3em; color: var(--terracotta); }
+.nav-links { gap: 2.4rem; }
+.nav-links a { font-size: 15px; font-weight: 500; color: var(--charcoal); }
+.nav-links a:hover { color: #8A847C; }
+.nav-links a.active { font-weight: 700; }
+/* 머리글의 '상담 신청'은 버튼 대신 다른 메뉴와 같은 글자 링크로 (양식은 그대로 열림) */
+.nav-cta, .nav-links .nav-cta { background: none !important; color: var(--charcoal) !important; padding: 0 !important; border-radius: 0; font-weight: 500 !important; }
+.nav-cta:hover { background: none !important; color: #8A847C !important; }
+.mobile-menu { top: 80px; background: #fff; border: 0; border-radius: 18px; left: 12px; right: 12px; padding: 0.5rem 1.25rem; gap: 0; box-shadow: 0 14px 34px rgba(60,50,40,0.12); }
+.mobile-menu a { padding: 0.9rem 0; border-bottom: 1px solid #ECE8E1; font-weight: 500; }
+.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu .nav-cta { text-align: left; }
+
+.btn-primary { background: var(--terracotta); border-radius: 999px; font-weight: 600; }
+.btn-primary:hover { background: var(--terracotta-dark); }
+.btn-outline { border-radius: 999px; border-color: #D9D2C7; font-weight: 500; }
+
+footer { background: #3A342F; padding: 3.5rem max(5%, 20px) 3.25rem; }
+.footer-inner { max-width: 1240px; margin: 0 auto; }
+.footer-logo { font-family: 'Song Myung', serif; font-weight: 400; font-size: 1.5rem; color: #F7F5F0; }
+.footer-logo .accent { color: #F7F5F0; font-size: 0.75rem; }
+.footer-info { color: #B3AA9F; font-size: 0.84rem; line-height: 1.95; }
+.footer-links a { color: #F7F5F0; font-size: 0.84rem; }
+.footer-links a:hover { color: #fff; }
+
+/* 빠른 상담: PC는 오른쪽 가운데 흰 세로 막대, 모바일은 아래 막대 (홈과 같은 모양) */
+.float-btns { top: 50%; bottom: auto; right: 32px; transform: translateY(-50%); gap: 0; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(60,50,40,0.10); }
+.float-btn { width: 68px; height: 68px; border-radius: 0; box-shadow: none; flex-direction: column; gap: 6px; background: #fff; color: var(--terracotta); font-family: var(--sans); font-size: 11.5px; font-weight: 600; transition: background 0.2s, color 0.2s; }
+.float-btn + .float-btn { border-top: 1px solid #ECE8E1; }
+.float-btn:hover { transform: none; background: var(--terracotta); color: #F7F5F0; }
+.float-kakao, .float-call, .float-consult { background: #fff; color: var(--terracotta); }
+.float-btn span, .float-consult { display: inline-flex; }
+@media (max-width: 1180px) {
+  .float-btns { display: none; }
+}
+@media (max-width: 600px) {
+  #main-nav { height: 60px; padding: 0 12px 0 20px; }
+  .nav-logo { font-size: 1.5rem; }
+  .mobile-menu { top: 60px; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .float-btns { display: flex; top: auto; bottom: 0; left: 0; right: 0; transform: none; border-radius: 0; overflow: visible; flex-direction: row; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); background: rgba(247,245,240,0.96); box-shadow: none; border-top: 1px solid #E7E2D9; }
+  .float-btn { flex: 1; width: auto; height: 48px; border-radius: 14px; flex-direction: row; font-size: 14.5px; box-shadow: inset 0 0 0 1px #E4DFD6; }
+  .float-btn svg { display: none; }
+  .float-btn + .float-btn { border-top: 0; }
+  .float-btn:hover { background: #fff; color: var(--terracotta); }
+  .float-consult, .float-consult:hover { background: var(--terracotta); color: #F7F5F0; box-shadow: none; }
+}
+:focus-visible { outline-color: var(--terracotta); }

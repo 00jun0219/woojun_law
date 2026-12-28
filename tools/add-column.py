@@ -126,10 +126,13 @@ def add(slug, title, excerpt, excerpt_short, date):
     # 2) 홈: 최근 칼럼 4장 — 맨 앞 삽입, 마지막 제거, reveal-delay 재부여
     s = read(HOME)
     st = s.index('<div class="home-column-grid">'); en = s.index('<div class="home-column-cta reveal">')
+    # 홈 카드: 줄표(―) 뒤 부제는 hc-sub로 감싼다 (모바일에서는 숨김, 칼럼 페이지 제목은 그대로)
+    head, sep, sub = title.partition(" ― ")
+    home_title = head + (f'<span class="hc-sub"> ― {sub}</span>' if sep else "")
     cards = re.findall(r'      <a class="hc-card[^\n]*\n(?:.*?\n)*?      </a>\n', s[st:en])
     new = (f'      <a class="hc-card reveal" href="/column/{slug}/">\n' + thumb(slug) + '        <div class="hc-card-top">\n'
            f'          <span class="hc-badge">칼럼</span>\n          <span class="hc-date">{dot}</span>\n        </div>\n'
-           f'        <div class="hc-title">{title}</div>\n        <div class="hc-excerpt">{excerpt_short}</div>\n'
+           f'        <div class="hc-title">{home_title}</div>\n        <div class="hc-excerpt">{excerpt_short}</div>\n'
            f'        <div class="hc-more">자세히 보기 →</div>\n      </a>\n')
     kept = [new] + cards[:3]
     out = [re.sub(r'class="hc-card reveal[^"]*"', 'class="hc-card reveal"' if i == 0 else f'class="hc-card reveal reveal-delay-{i}"', c, count=1)
