@@ -376,3 +376,9 @@ main.page > article { border: 0; border-radius: 20px; box-shadow: none; }
   .post-cta { border-radius: 18px; padding: 28px 22px; text-align: left; }
   .post-related .section-label { text-align: left; }
 }
+
+/* 모바일 글꼴(2026-12-28 안 1): 칼럼 제목과 소제목도 고딕 */
+@media (max-width: 760px) {
+  .hub-title, .article-title { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.38; }
+  .post-body h2, .post-body h3, .post-card-title, .post-cta h3 { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.025em; }
+}

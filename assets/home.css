@@ -320,3 +320,15 @@ img{max-width:100%}
 /* 4) 소개 사진: 액자 안에서 사진이 천천히 움직인다 */
 .fx .about .ph img{will-change:transform}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* 모바일 글꼴(2026-12-28 안 1): '최우준' 이름만 Song Myung, 나머지 제목·글은 모두 고딕. 굵기·자간으로 위계를 만든다 */
+@media (max-width:760px){
+  .sr,.sm,.band,.hc-title,.h2,.about h2,.way h2,.faq summary{font-family:'Noto Sans KR',sans-serif}
+  .logo .n,.hero-name .n{font-family:'Song Myung',serif}
+  .logo .t,.hero-name .t{font-weight:500}
+  .hero h1{font-weight:700;letter-spacing:-.03em;line-height:1.5}
+  .h2,.about h2,.way h2{font-weight:700;letter-spacing:-.035em;line-height:1.3}
+  .pa .t,.hc-title,.step h3,.way h3{font-weight:700;letter-spacing:-.025em}
+  .pa .d,.hc-excerpt,.lead,.step p,.way .col p{letter-spacing:-.01em}
+  .band{font-weight:500;letter-spacing:-.01em}
+}

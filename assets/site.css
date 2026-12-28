@@ -427,3 +427,10 @@ footer { background: #3A342F; padding: 3.5rem max(5%, 20px) 3.25rem; }
 @media (min-width: 1181px) {
   .footer-inner { max-width: min(1240px, calc(100vw - 240px)); }
 }
+
+/* 모바일 글꼴(2026-12-28 안 1): 머리글·바닥글의 '최우준' 이름만 Song Myung, 나머지 제목·글은 모두 고딕 */
+@media (max-width: 760px) {
+  :root { --display: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; --serif: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+  .nav-logo .accent, .footer-logo .accent { font-family: 'Noto Sans KR', sans-serif; }
+  h1, h2, h3 { letter-spacing: -0.03em; }
+}
