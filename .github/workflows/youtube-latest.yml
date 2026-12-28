@@ -1,33 +1,45 @@
 # 홈 유튜브 칸을 채널 최근 영상으로 갱신한다.
 # schedule과 수동 실행(workflow_dispatch)은 기본 브랜치(main)에 이 파일이 있을 때만 돈다.
-# 바뀐 게 있을 때만 main에 커밋하고, GitHub Pages가 그 커밋으로 다시 배포한다.
+# 바뀐 게 있을 때만 main에 커밋한다. 기본 토큰(GITHUB_TOKEN)으로 민 커밋은 GitHub Pages
+# 재배포를 일으키지 않으므로(GitHub 문서), 민 뒤에 Pages 빌드를 직접 요청한다.
 name: youtube-latest
 on:
   schedule:
     - cron: "17 0 * * *"   # 매일 09:17 KST
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: youtube-latest
+  contents: write   # main에 커밋
+  pages: write      # Pages 빌드 요청
+concurrency:        # 칼럼 예약 발행 등 main에 커밋하는 다른 자동 작업과 차례로 돈다
+  group: main-bot
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
         with:
-          python-version: "3.12"
-      - name: Update latest videos
+          ref: main
+      - name: Update, commit and push (retry on newer main)
         env:
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
-        run: python tools/update-youtube.py
-      - name: Commit if changed
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- index.html; then echo "no change"; exit 0; fi
+          set -e
           git config user.name "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "홈: 유튜브 최근 영상 갱신"
-          git push
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 tools/update-youtube.py
+            if git diff --quiet -- index.html; then echo "no change"; exit 0; fi
+            git add index.html
+            git commit -q -m "홈: 유튜브 최근 영상 갱신"
+            if git push origin HEAD:refs/heads/main; then
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null && echo "pages build requested"
+              exit 0
+            fi
+            echo "main이 그새 바뀌어 다시 시도 ($i/5)"; sleep $((i * 3))
+          done
+          echo "main에 다섯 번 밀지 못함"; exit 1
