@@ -3,7 +3,8 @@
 #   python tools/sync-shell.py column/<slug>/index.html   # 한 파일만
 # 바꾸는 것: 옛 GANGWONSTATE 글꼴 preload → Google Fonts 링크, Pretendard 링크 제거,
 #            theme-color #2D665C → #F7F5F0, 떠 있는 전화 버튼 tel → 대표전화 070-4162-6859,
-#            '상담 신청'(온라인 양식) 버튼 → '상담 예약'(네이버 예약 링크).
+#            '상담 신청'(온라인 양식) 버튼 → '상담 예약'(네이버 예약 링크),
+#            바닥글 → 홈과 같은 내용(대표전화·직통, 광고책임변호사, 링크 순서·카카오톡).
 # 본문·주소·검색 태그·JSON-LD는 건드리지 않는다.
 import glob, os, re, sys
 
@@ -33,6 +34,18 @@ def fix(s):
                   f'<a href="{N}" class="btn-primary" target="_blank" rel="noopener">상담 예약 →</a>')
     s = s.replace('<a href="#" class="btn-white reveal reveal-delay-1" onclick="openModal(); return false;">온라인 상담 신청</a>',
                   f'<a href="{N}" class="btn-white reveal reveal-delay-1" target="_blank" rel="noopener">네이버로 상담 예약</a>')
+    # 바닥글: 홈(index.html)과 같은 내용
+    s = re.sub(r'(<div class="footer-info">)\s*서울 송파구 법원로 92, 6층 608호\(문정동, 파트너스1\)<br>\s*사업자등록번호: 336-72-00599<br>\s*© 2026 변호사 최우준\. All rights reserved\.\s*(</div>)',
+               lambda m: (m.group(1) + '\n          서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)<br>'
+                          '\n          대표전화 <a href="tel:070-4162-6859">070-4162-6859</a> · 직통 <a href="tel:0507-1379-6089">0507-1379-6089</a><br>'
+                          '\n          사업자등록번호 336-72-00599 · 광고책임변호사 최우준<br>'
+                          '\n          © 2026 변호사 최우준\n        ' + m.group(2)), s)
+    s = re.sub(r'<div class="footer-links">\s*<a href="/">홈</a>.*?</div>',
+               lambda m: ('<div class="footer-links">\n        <a href="/">홈</a>\n        <a href="/about.html">변호사 소개</a>'
+                          '\n        <a href="/services.html">업무분야</a>\n        <a href="/column/">칼럼</a>'
+                          '\n        <a href="/privacy.html">개인정보처리방침</a>'
+                          '\n        <a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener">카카오톡</a>'
+                          '\n        <a href="https://www.youtube.com/@%EB%B3%84%EA%B1%B8%EB%8B%A4%ED%95%98%EB%8A%94%EC%B5%9C%EB%B3%80" target="_blank" rel="noopener">유튜브</a>\n      </div>'), s, count=1, flags=re.S)
     return s
 
 files = sys.argv[1:] or (["about.html", "services.html", "privacy.html"]
