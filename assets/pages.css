@@ -5,7 +5,7 @@ nav#main-nav { background: rgba(247,245,240,0.97); box-shadow: 0 1px 0 #E7E2D9; 
 .sub-hero::before { display: none; }
 .sub-hero h1 { font-family: 'Song Myung', serif; font-weight: 400; letter-spacing: 0.02em; }
 .sub-hero p { color: #D9D1C5; }
-.section-label { color: #8A847C; letter-spacing: 0.18em; }
+.section-label, .band-label { display: none; }  /* 홈처럼 제목 위 작은 영문 라벨 없음 */
 .section-heading, .band-heading, .cta-heading { font-family: 'Song Myung', serif; font-weight: 400; letter-spacing: 0.02em; }
 .value-title, .detail-title { font-family: 'Noto Serif KR', serif; font-weight: 600; }
 /* 소개 */

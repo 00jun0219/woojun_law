@@ -352,6 +352,7 @@ main.page > article { border: 0; border-radius: 20px; box-shadow: none; }
 .post-body h2, .post-body h3, .post-card-title, .post-cta h3 { font-family: 'Noto Serif KR', serif; font-weight: 600; }
 .post-body h2 { letter-spacing: -0.01em; }
 .section-label { color: #8A847C; letter-spacing: 0.18em; }
+.hub-header .section-label { display: none; }  /* 홈처럼 제목 위 작은 영문 라벨 없음 */
 .post-card { border: 0; border-radius: 20px; box-shadow: none; }
 .post-card:hover { box-shadow: 0 14px 34px rgba(60,50,40,0.08); }
 .cat-badge { border-radius: 999px; }
