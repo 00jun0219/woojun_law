@@ -382,5 +382,7 @@ main.page > article { border: 0; border-radius: 20px; box-shadow: none; }
   .hub-title, .article-title { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 650; letter-spacing: -0.03em; line-height: 1.38; }
   .post-body h2, .post-body h3, .post-card-title, .post-cta h3, .qa-q { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; letter-spacing: -0.02em; }
   .post-body, .post-body p, .post-body li, .post-card-excerpt, .qa-a { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; letter-spacing: 0; }
+  /* 모바일 본문 왼쪽 맞춤(2026-12-28 사용자): 양쪽 맞춤의 낱말 잘림·띄어쓰기 벌어짐 방지. 긴 영문·주소·사건번호는 넘치면 줄바꿈 */
+  .post-body p, .post-body li, .post-body blockquote, .qa-a { text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
   .post-body strong, .post-body b, .qa-a strong { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
 }
