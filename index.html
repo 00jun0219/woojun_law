@@ -41,914 +41,111 @@
   <meta name="twitter:description" content="담당 변호사가 처음부터 끝까지 1:1로 직접 책임집니다." />
   <meta name="twitter:image" content="https://chung-mu.com/최우준변호사.jpg" />
 
-  <!-- 폰트 preload (모바일 빠른 로딩) -->
-  <link rel="preload" href="./fonts/GANGWONSTATE-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
-
-  <style>
-    /* ===== RESET & BASE ===== */
-
-    /* ===== NAVIGATION ===== */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 0 5%;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    nav.scrolled {
-      background: rgba(245, 240, 232, 0.97);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      min-height: min(100vh, 860px);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 120px 5% 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-blob {
-      position: absolute;
-      bottom: -10%;
-      left: -5%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--terracotta-pale) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-blob-2 {
-      position: absolute;
-      top: 10%;
-      right: 30%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(45,74,62,0.06) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-text {
-      position: relative;
-      z-index: 1;
-      padding-right: 5%;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--sans);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--warm-gray);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 0.8s ease 0.2s forwards;
-    }
-
-    .hero-heading {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      color: var(--charcoal);
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.8s ease 0.35s forwards;
-    }
-
-    .hero-heading em {
-      color: var(--terracotta-bright);
-    }
-
-    .hero-sub {
-      font-family: var(--body);
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--warm-gray);
-      line-height: 1.85;
-      margin-bottom: 2.5rem;
-      max-width: 420px;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.8s ease 0.5s forwards;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.8s ease 0.65s forwards;
-    }
-
-    .hero-trust {
-      margin-top: 1.75rem;
-      font-size: 0.82rem;
-      color: var(--warm-gray);
-      word-break: keep-all;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.8s forwards;
-    }
-
-    .hero-trust a { color: var(--charcoal); font-weight: 700; text-decoration: none; white-space: nowrap; }
-
-    .hero-photo-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      height: 600px;
-      opacity: 0;
-      animation: fadeIn 1.2s ease 0.5s forwards;
-    }
-
-    .hero-photo-bg {
-      position: absolute;
-      bottom: 0;
-      right: 5%;
-      width: 85%;
-      height: 90%;
-      background: var(--beige-dark);
-      border-radius: 200px 200px 0 0;
-    }
-
-    .hero-photo-deco {
-      position: absolute;
-      bottom: 4%;
-      right: 2%;
-      width: 90%;
-      height: 92%;
-      border: 2px solid var(--terracotta-bright);
-      border-radius: 200px 200px 0 0;
-      opacity: 0.25;
-    }
-
-    .hero-photo {
-      position: relative;
-      z-index: 1;
-      width: 80%;
-      max-width: 380px;
-      height: 520px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 180px 180px 0 0;
-      display: block;
-    }
-
-    /* ===== SHARED SECTION STYLES ===== */
-    section { padding: 100px 5%; }
-
-    .section-label {
-      font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--terracotta-dark);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-heading {
-      font-family: var(--display);
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      color: var(--charcoal);
-      margin-bottom: 1rem;
-    }
-
-    .section-sub {
-      font-family: var(--sans);
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--warm-gray);
-      line-height: 1.85;
-      max-width: 520px;
-    }
-
-    /* ===== CORE VALUES ===== */
-    .values { background: var(--beige); }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3.5rem;
-    }
-
-    .value-card {
-      background: var(--cream);
-      border-radius: 8px;
-      padding: 2.5rem 2rem;
-      border: 1px solid transparent;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .value-card:hover {
-      border-color: var(--terracotta-bright);
-      transform: translateY(-4px);
-    }
-
-    .value-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--terracotta-pale);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .value-title {
-      font-family: var(--display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      margin-bottom: 0.6rem;
-    }
-
-    .value-desc {
-      font-family: var(--body);
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: var(--warm-gray);
-      line-height: 1.8;
-    }
-
-    /* ===== PRACTICE AREAS ===== */
-    .practices-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .practices-link {
-      font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--terracotta);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .practices-link:hover { color: var(--terracotta-light); }
-
-    .practices-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .practice-card {
-      background: var(--beige);
-      border-radius: 8px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      border: 1.5px solid transparent;
-      transition: border-color 0.3s, transform 0.3s;
-      text-decoration: none;
-      display: block;
-    }
-
-    .practice-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--terracotta-bright);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .practice-card:hover::before { transform: scaleX(1); }
-
-    .practice-card:hover {
-      border-color: var(--terracotta-bright);
-      transform: translateY(-3px);
-    }
-
-    .practice-num {
-      font-family: var(--serif);
-      font-size: 0.75rem;
-      color: var(--warm-gray);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.75rem;
-    }
-
-    .practice-name {
-      font-family: var(--display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--charcoal);
-      margin-bottom: 0.6rem;
-    }
-
-    .practice-desc {
-      font-family: var(--body);
-      font-size: 0.84rem;
-      font-weight: 400;
-      color: var(--warm-gray);
-      line-height: 1.75;
-    }
-
-    .practice-arrow {
-      position: absolute;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      font-size: 1rem;
-      color: var(--terracotta);
-      opacity: 0;
-      transition: opacity 0.3s, transform 0.3s;
-    }
-
-    .practice-card:hover .practice-arrow {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    /* ===== ABOUT (SUMMARY) ===== */
-    .about { background: var(--beige); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-      margin-top: 4rem;
-    }
-
-    .about-quote {
-      font-family: var(--display);
-      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--warm-gray);
-      line-height: 1.65;
-      margin-bottom: 1.75rem;
-      padding-left: 1.5rem;
-      border-left: 3px solid var(--terracotta-bright);
-    }
-
-    .about-summary {
-      font-family: var(--body);
-      font-size: 0.95rem;
-      color: var(--warm-gray);
-      line-height: 1.85;
-      margin-bottom: 2rem;
-      max-width: 460px;
-    }
-
-    .about-photo-col {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    .about-photo-frame {
-      position: relative;
-      display: inline-block;
-    }
-
-    .about-photo-frame::before {
-      content: '';
-      position: absolute;
-      top: -16px;
-      left: 16px;
-      right: -16px;
-      bottom: 16px;
-      border: 2px solid var(--terracotta-bright);
-      border-radius: 8px;
-      opacity: 0.35;
-    }
-
-    .about-photo {
-      width: 100%;
-      max-width: 360px;
-      height: 460px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 8px;
-      display: block;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ===== YOUTUBE ===== */
-    .youtube {
-      background: var(--dark-green);
-      padding: 80px 5%;
-    }
-
-    .youtube-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .youtube-label {
-      font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.7);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .youtube-title {
-      font-family: var(--display);
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-    }
-
-    .youtube-desc {
-      font-family: var(--body);
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.85;
-    }
-
-    .youtube-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: #E60000;
-      color: var(--white);
-      font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 700;
-      padding: 0.85rem 1.5rem;
-      border-radius: 4px;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .youtube-btn:hover {
-      opacity: 0.88;
-      transform: translateY(-2px);
-    }
-
-    /* ===== CTA SECTION ===== */
-    .cta-section {
-      background: linear-gradient(135deg, #B25F3A 0%, #9A4C2B 100%);
-      padding: 80px 5%;
-      text-align: center;
-    }
-
-    .cta-heading {
-      font-family: var(--display);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-    }
-
-    .cta-sub {
-      font-family: var(--body);
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--white);
-      margin-bottom: 2.5rem;
-    }
-
-    .cta-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--white);
-      color: var(--terracotta);
-      font-family: var(--sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 0.9rem 2rem;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .btn-white:hover { opacity: 0.92; transform: translateY(-2px); }
-
-    .btn-white-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: transparent;
-      color: var(--white);
-      font-family: var(--sans);
-      font-size: 0.9rem;
-      font-weight: 400;
-      padding: 0.9rem 2rem;
-      border-radius: 4px;
-      border: 1.5px solid rgba(255,255,255,0.55);
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .btn-white-outline:hover { border-color: var(--white); transform: translateY(-2px); }
-
-    .cta-phone {
-      font-family: var(--sans);
-      font-size: 0.875rem;
-      color: var(--white);
-      margin-top: 1.75rem;
-    }
-
-    .cta-phone a {
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1.05rem;
-    }
-
-    /* ===== FOOTER ===== */
-
-
-    /* ===== FAQ ===== */
-    .faq-section { background: var(--beige); padding: 6rem 5%; }
-    .faq-inner { max-width: 760px; margin: 0 auto; }
-    .faq-list { display: flex; flex-direction: column; gap: 0; margin-top: 2.5rem; }
-    .faq-item { border-bottom: 1px solid var(--beige-dark); padding: 1.75rem 0; }
-    .faq-item:first-child { border-top: 1px solid var(--beige-dark); }
-    .faq-q { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.75rem; line-height: 1.4; word-break: keep-all; text-wrap: balance; }
-    .faq-q::before { content: 'Q. '; color: var(--terracotta); }
-    .faq-a { font-family: var(--body); font-size: 0.9rem; color: var(--warm-gray); line-height: 1.9; word-break: keep-all; text-wrap: pretty; padding-left: 1.5rem; }
-
-    /* ===== 최근 칼럼 ===== */
-    .home-column { background: var(--cream); }
-    .home-column-head { text-align: center; margin-bottom: 3rem; }
-    .home-column-head .section-sub { margin: 0.5rem auto 0; }
-    .home-column-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-    @media (min-width: 1600px) { .home-column-grid { grid-template-columns: repeat(4, 1fr); } }
-    .hc-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--white);
-      border: 1px solid var(--beige-dark);
-      border-radius: 12px;
-      padding: 1.75rem;
-      overflow: hidden;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .hc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.07); border-color: var(--terracotta-pale); }
-    .hc-thumb {
-      position: relative;
-      margin: -1.75rem -1.75rem 1.25rem;
-      height: 170px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      padding: 1.1rem 1.4rem;
-      background: var(--beige) radial-gradient(circle at 85% 15%, rgba(255,255,255,0.16), transparent 55%);
-    }
-    .hc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 0.4s ease; }
-    .hc-card:hover .hc-thumb img { transform: scale(1.03); }
-    .hc-thumb:not(:has(img))::after { content: '“'; position: absolute; top: -0.35rem; right: 1.1rem; font-family: Georgia, serif; font-size: 8rem; line-height: 1; color: rgba(255,255,255,0.13); }
-    .hc-thumb span { font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: var(--white); line-height: 1; }
-    .hc-thumb-criminal { background-color: var(--dark-green); }
-    .hc-thumb-civil { background-color: #3F4A5A; }
-    .hc-thumb-family { background-color: var(--terracotta-dark); }
-    .hc-thumb-realestate { background-color: #6B4F3A; }
-    .hc-thumb-ip { background-color: #6A4556; }
-    .hc-thumb-etc { background-color: var(--warm-gray); }
-    .hc-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-    .hc-badge {
-      display: inline-block;
-      font-family: var(--sans);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      color: var(--terracotta);
-      line-height: 1;
-    }
-    .hc-badge.qa { color: var(--dark-green); }
-    .hc-badge.news { color: var(--warm-gray); }
-    .hc-date { font-family: var(--sans); font-size: 0.74rem; color: var(--warm-gray); }
-    .hc-title {
-      font-family: var(--display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--charcoal);
-      margin-bottom: 0.65rem;
-      word-break: keep-all;
-      text-wrap: balance;
-    }
-    .hc-excerpt {
-      font-family: var(--body);
-      font-size: 0.88rem;
-      color: var(--warm-gray);
-      line-height: 1.8;
-      word-break: keep-all;
-      flex-grow: 1;
-    }
-    .hc-more { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; color: var(--terracotta); margin-top: 1.15rem; }
-    .home-column-cta { text-align: center; margin-top: 2.5rem; }
-
-    /* ===== FLOATING BUTTONS ===== */
-
-    /* ===== MODAL ===== */
-
-    /* ===== ANIMATIONS ===== */
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    /* ===== MOBILE NAV ===== */
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-bottom: 0;
-      }
-
-      .hero-sub { margin: 0 auto 2.5rem; }
-      .hero-ctas { justify-content: center; }
-
-      .hero-photo-wrap { height: 440px; margin-top: 2rem; }
-      .hero-photo { width: 60%; height: 380px; }
-      .hero-photo-bg, .hero-photo-deco {
-        width: 70%;
-        left: 50%; transform: translateX(-50%);
-        right: auto;
-      }
-
-      .values-grid { grid-template-columns: 1fr; }
-      .practices-grid { grid-template-columns: repeat(2, 1fr); }
-
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .about-photo-col { order: -1; text-align: center; }
-      .about-photo { max-width: 300px; height: 360px; margin: 0 auto; }
-
-      .youtube-inner { grid-template-columns: 1fr; text-align: center; }
-      .youtube-btn { margin: 0 auto; }
-
-    }
-
-    @media (max-width: 600px) {
-      .practices-grid { grid-template-columns: 1fr; }
-
-      .home-column-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ===== 접근성·모바일 보강 (index/about/services 인라인 + blog.css 동일) ===== */
-
-  </style>
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&family=Song+Myung&display=swap" />
+  <link rel="preload" href="/assets/home/hero-pc.jpg" as="image" media="(min-width: 761px)" />
+  <link rel="preload" href="/assets/home/hero-m.jpg" as="image" media="(max-width: 760px)" />
+  <link rel="stylesheet" href="/assets/home.css" />
   <script async src="/assets/analytics.js"></script>
 </head>
 <body>
 
-  <!-- ===== NAV ===== -->
-  <nav id="main-nav">
-    <a href="/" class="nav-logo" aria-label="청무 법률사무소 · 변호사 최우준 홈">
-      <img src="./logo.svg" alt="" aria-hidden="true" class="nav-logo-mark" />
-      <span class="nav-logo-name"><span class="accent">변호사</span> 최우준</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="services.html">업무분야</a></li>
-      <li><a href="about.html">변호사소개</a></li>
-      <li><a href="/column/">칼럼</a></li>
-      <li><a href="#youtube">유튜브</a></li>
-      <li><a href="#" class="nav-cta" onclick="openModal(); return false;">상담 신청</a></li>
-    </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="메뉴 열기" onclick="toggleMobile()">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="services.html">업무분야</a>
-    <a href="about.html">변호사소개</a>
-    <a href="/column/">칼럼</a>
-    <a href="#youtube" onclick="closeMobile()">유튜브</a>
-    <a href="#" class="nav-cta" onclick="openModal(); closeMobile(); return false;">상담 신청</a>
-  </div>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="home">
-    <div class="hero-blob"></div>
-    <div class="hero-blob-2"></div>
-
-    <div class="hero-text">
-      <p class="hero-eyebrow">Attorney at Law</p>
-      <h1 class="hero-heading">
-        당신의 사건,<br>
-        <em>제가 직접</em> 맡겠습니다
-      </h1>
-      <p class="hero-sub">
-        첫 상담부터 판결이 나올 때까지<br>
-        제가 1:1로 맡습니다.<br>
-        진행 상황은 묻기 전에 먼저 알려드립니다.
-      </p>
-      <div class="hero-ctas">
-        <a href="#" class="btn-primary" onclick="openModal(); return false;">상담 신청 →</a>
-        <a href="services.html" class="btn-outline">업무분야 보기</a>
-      </div>
-      <p class="hero-trust">제13회 변호사시험 합격 · 문정역·서울동부지법 인근 · <a href="tel:0507-1379-6089">0507-1379-6089</a></p>
+  <header id="main-nav">
+    <div class="hd">
+      <a href="/" class="logo" aria-label="변호사 최우준 홈"><span class="t sr">변호사</span><span class="n sm">최우준</span></a>
+      <nav class="nv" aria-label="주요 메뉴">
+        <a href="#about">변호사 소개</a><a href="#practice">업무분야</a><a href="#column">칼럼</a><a href="#youtube">유튜브</a><a href="#location">오시는 길</a>
+      </nav>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
+    <nav class="mnav" id="mobile-menu" aria-label="모바일 메뉴">
+      <a href="#about">변호사 소개</a><a href="#practice">업무분야</a><a href="#column">칼럼</a><a href="#youtube">유튜브</a><a href="#location">오시는 길</a>
+    </nav>
+  </header>
 
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-bg"></div>
-      <div class="hero-photo-deco"></div>
-      <img
-        src="./최우준변호사.jpg"
-        alt="변호사 최우준 프로필 사진"
-        class="hero-photo"
-        width="480"
-        height="600"
-        loading="eager"
-      />
-    </div>
-  </section>
-
-  <!-- ===== CORE VALUES ===== -->
-  <section class="values">
-    <div class="section-label">How I Work</div>
-    <h2 class="section-heading reveal">사건을 맡으면<br>이렇게 일합니다</h2>
-    <div class="values-grid">
-      <div class="value-card reveal reveal-delay-1">
-        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="20"/><path d="M5 21h14"/><path d="M5 8l7-4 7 4"/><path d="M3 14l2-5 2 5a2 2 0 01-4 0z"/><path d="M17 14l2-5 2 5a2 2 0 01-4 0z"/></svg></div>
-        <div class="value-title">직접 담당</div>
-        <p class="value-desc">상담한 변호사가 서면 작성과 재판 출석까지 직접 합니다. 사건이 중간에 다른 사람에게 넘어가지 않습니다.</p>
-      </div>
-      <div class="value-card reveal reveal-delay-2">
-        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-        <div class="value-title">쉽게 설명합니다</div>
-        <p class="value-desc">지금 사건이 어디까지 왔는지, 다음에 무엇을 준비하면 되는지 법률 용어 없이 풀어서 설명드립니다.</p>
-      </div>
-      <div class="value-card reveal reveal-delay-3">
-        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="var(--terracotta)"/></svg></div>
-        <div class="value-title">폭넓은 업무 분야</div>
-        <p class="value-desc">형사·민사부터 엔터테인먼트·IP, 부동산, 가사, 의료·노동까지 다룹니다. 형사와 민사가 함께 걸린 사건도 한 사람이 전체를 보고 판단합니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PRACTICE AREAS (PREVIEW) ===== -->
-  <section id="practices">
-    <div class="practices-header">
-      <div>
-        <div class="section-label">Practice Areas</div>
-        <h2 class="section-heading reveal">업무 분야</h2>
-      </div>
-      <a href="services.html" class="practices-link reveal">업무 분야 상세 보기 →</a>
-    </div>
-    <div class="practices-grid">
-      <a href="services.html#criminal" class="practice-card reveal reveal-delay-1">
-        <div class="practice-num">01</div>
-        <div class="practice-name">형사 사건</div>
-        <p class="practice-desc">경제범죄, 성범죄, 교통사고, 소년 사건 등 수사 초기부터 공판까지</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-      <a href="services.html#civil" class="practice-card reveal reveal-delay-2">
-        <div class="practice-num">02</div>
-        <div class="practice-name">민사 소송</div>
-        <p class="practice-desc">계약 불이행, 손해배상, 채권채무, 가압류·가처분</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-      <a href="services.html#entertainment" class="practice-card reveal reveal-delay-3">
-        <div class="practice-num">03</div>
-        <div class="practice-name">엔터테인먼트 · IP</div>
-        <p class="practice-desc">전속계약 분쟁, 저작권·상표권 침해, 명예훼손 대응</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-      <a href="services.html#realestate" class="practice-card reveal reveal-delay-1">
-        <div class="practice-num">04</div>
-        <div class="practice-name">부동산 분쟁</div>
-        <p class="practice-desc">지역주택조합 피해, 명도소송, 전세보증금 반환, 재개발 분쟁</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-      <a href="services.html#family" class="practice-card reveal reveal-delay-2">
-        <div class="practice-num">05</div>
-        <div class="practice-name">가사 · 상속</div>
-        <p class="practice-desc">이혼·양육권, 재산분할, 상속 분쟁, 성년후견</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-      <a href="services.html#medical" class="practice-card reveal reveal-delay-3">
-        <div class="practice-num">06</div>
-        <div class="practice-name">의료 · 노동</div>
-        <p class="practice-desc">의료 과실 입증, 산업재해, 해고·임금 체불 대응</p>
-        <span class="practice-arrow">↗</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT (SUMMARY) ===== -->
-  <section class="about" id="about">
-    <div class="section-label">About</div>
-    <h2 class="section-heading reveal">변호사 최우준</h2>
-
-    <div class="about-grid">
-      <div class="about-text-col reveal">
-        <blockquote class="about-quote">
-          "의뢰인이 사건의 진행 상황을<br>
-          항상 먼저 알 수 있도록<br>
-          소통하겠습니다."
-        </blockquote>
-        <p class="about-summary">
-          동국대학교 법학과를 우등 졸업하고 충남대학교 법학전문대학원을 거쳐 제13회 변호사시험에 합격했습니다.
-          형사·민사부터 엔터테인먼트·IP, 노동·의료까지 폭넓은 분야를 직접 담당하며,
-          SMGS 브랜드 법률자문과 KGM 노동조합 자문 변호사로도 활동하고 있습니다.
-        </p>
-        <a href="about.html" class="btn-outline">변호사 소개 더 보기 →</a>
-      </div>
-
-      <div class="about-photo-col reveal reveal-delay-2">
-        <div class="about-photo-frame">
-          <img
-            src="./attorney-portrait.jpg"
-            alt="법률사무소 청무 변호사 최우준"
-            class="about-photo"
-            width="1000"
-            height="1277"
-            loading="lazy"
-          />
+  <main>
+  <section class="top" id="top" aria-label="첫 화면">
+    <div class="topbox">
+      <div class="hero">
+        <div class="hero-media" data-hero>
+          <img class="p" src="/assets/home/hero-pc.jpg" alt="변호사 최우준" width="1280" height="720" fetchpriority="high" />
+          <img class="m" src="/assets/home/hero-m.jpg" alt="변호사 최우준" width="454" height="720" />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-text">
+          <p class="hero-name"><span class="t sr">변호사</span><span class="n sm">최우준</span></p>
+          <h1 class="sr">모든 사건을 '내 사건'이라고 생각하고<br>최선의 해결책을 찾겠습니다.</h1>
+          <span class="rule" aria-hidden="true"></span>
+          <ul class="sr">
+            <li>특허소송 경연대회 수상</li><li>법제처 실무수습</li><li>아동심리상담사 1급</li><li>동국대학교 법학과 졸업(우등)</li>
+          </ul>
         </div>
       </div>
+      <nav class="band" aria-label="업무분야 바로가기"><span class="grp"><a href="services.html#civil">민사</a><span class="sep" aria-hidden="true">|</span><a href="services.html#realestate">부동산</a><span class="sep" aria-hidden="true">|</span><a href="services.html#criminal">형사</a><span class="sep" aria-hidden="true">|</span><a href="services.html#entertainment">엔터테인먼트 · 지식재산</a></span><span class="sep gsep" aria-hidden="true">|</span><span class="grp"><a href="services.html#family">가사 · 상속</a><span class="sep" aria-hidden="true">|</span><a href="services.html#medical">의료 · 노동</a></span></nav>
     </div>
   </section>
 
-  <!-- ===== YOUTUBE ===== -->
-  <div class="youtube" id="youtube">
-    <div class="youtube-inner">
-      <div>
-        <div class="youtube-label reveal">YouTube Channel</div>
-        <h2 class="youtube-title reveal">별걸다하는 최변</h2>
-        <p class="youtube-desc reveal reveal-delay-1">
-          일상에서 부딪히는 법 문제를 짧고 쉽게 풀어 올립니다.<br>
-          실제 판례 이야기도 함께 다룹니다.
-        </p>
-      </div>
-      <a href="https://www.youtube.com/@별걸다하는최변" target="_blank" rel="noopener" class="youtube-btn">
-        ▶ 채널 구독하기
-      </a>
+  <section class="contact" id="contact" aria-label="상담 문의">
+    <div class="grid c3">
+      <a class="card ct" href="tel:070-4162-6859"><span><span class="k" style="display:block">전화로 묻기</span><span class="v sr" style="display:block">070-4162-6859</span><span class="s" style="display:block">직통 0507-1379-6089</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card ct" href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener"><span><span class="k" style="display:block">카카오톡으로 묻기</span><span class="v sr" style="display:block">오픈채팅 상담</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card ct" href="https://map.naver.com/p/entry/place/2096614068" target="_blank" rel="noopener"><span><span class="k" style="display:block">찾아와서 묻기</span><span class="v sr" style="display:block">네이버 방문 예약</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
     </div>
-  </div>
+  </section>
 
-  <!-- ===== 최근 칼럼 ===== -->
-  <section class="home-column" aria-label="최근 칼럼">
-    <div class="home-column-head reveal">
-      <div class="section-label">Column</div>
-      <h2 class="section-heading">최근 칼럼</h2>
-      <p class="section-sub">상담에서 자주 받는 질문을 글로 정리했습니다.</p>
+  <section class="wrap" id="practice" aria-label="업무분야">
+    <div class="shead"><h2 class="h2 sm">업무분야</h2><a class="lk" href="services.html">업무분야 자세히 보기</a></div>
+    <div class="grid c3">
+      <a class="card pa" href="services.html#civil"><span class="t sr">민사</span><span class="d"><span class="nw">손해배상</span>, <span class="nw">대여금·투자금 회수</span>, <span class="nw">계약 분쟁</span>, <span class="nw">가압류·가처분</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card pa" href="services.html#realestate"><span class="t sr">부동산</span><span class="d"><span class="nw">전세보증금 반환</span>, <span class="nw">명도소송</span>, <span class="nw">지역주택조합 탈퇴</span>, <span class="nw">재개발·재건축</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card pa" href="services.html#criminal"><span class="t sr">형사</span><span class="d"><span class="nw">경제범죄</span>, <span class="nw">성범죄</span>, <span class="nw">음주운전·교통사고</span>, <span class="nw">소년보호사건</span>, <span class="nw">피해자 고소 대리</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card pa" href="services.html#entertainment"><span class="t sr">엔터테인먼트 · 지식재산</span><span class="d"><span class="nw">전속계약 분쟁</span>, <span class="nw">저작권·상표권 침해</span>, <span class="nw">출연료·정산금</span>, <span class="nw">악성 댓글 고소</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card pa" href="services.html#family"><span class="t sr">가사 · 상속</span><span class="d"><span class="nw">이혼·위자료</span>, <span class="nw">친권·양육권</span>, <span class="nw">상속재산분할·유류분</span>, <span class="nw">성년후견</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="card pa" href="services.html#medical"><span class="t sr">의료 · 노동</span><span class="d"><span class="nw">의료사고 손해배상</span>, <span class="nw">부당해고·임금체불</span>, <span class="nw">산업재해 보상</span></span><span class="f"><span class="ar" aria-hidden="true">→</span></span></a>
     </div>
+  </section>
+
+  <section class="wrap" id="about" aria-label="변호사 소개">
+    <div class="about">
+      <div class="ph"><img src="/assets/home/profile.jpg" alt="변호사 최우준 프로필" width="693" height="867" loading="lazy" /></div>
+      <div>
+        <p class="eyebrow sr">변호사 소개</p>
+        <h2 class="sm">맡은 사건은<br>끝까지 제 이름으로 갑니다.</h2>
+        <p class="lead">상담을 받은 사람과 서면을 쓰는 사람, 법정에 나가는 사람이 모두 같습니다. 사건이 지금 어디까지 왔는지는 물어보시기 전에 먼저 연락드리고, 다음에 준비할 것은 어려운 말 없이 설명드립니다.</p>
+        <div class="cv">
+          <div><p>경력</p><ul class="sr"><li>특허소송 경연대회 수상</li><li>법제처 실무수습</li><li>現 SMGS 브랜드 법률자문</li><li>現 KGM 노동조합 자문 변호사</li></ul></div>
+          <div><p>학력 · 자격</p><ul class="sr"><li>동국대학교 법학과 졸업(우등)</li><li>충남대학교 법학전문대학원 졸업</li><li>아동심리상담사 1급</li></ul></div>
+        </div>
+        <a class="lk more" href="about.html">변호사 소개 더 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="way" aria-label="일하는 방식">
+    <div class="waybox"><div class="wayin">
+      <div class="hd2"><p class="eyebrow sr">일하는 방식</p><h2 class="sm">사건을 맡으면 이렇게 합니다</h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="cols">
+        <div class="col"><h3 class="sr">처음부터 끝까지 직접</h3><p>상담한 변호사가 서면도 쓰고 재판에도 나갑니다. 사건이 중간에 다른 사람에게 넘어가지 않습니다.</p></div>
+        <div class="col"><h3 class="sr">쉬운 말로 설명</h3><p>지금 어디까지 왔는지, 다음에 무엇을 준비하면 되는지 법률 용어 없이 풀어서 말씀드립니다.</p></div>
+        <div class="col"><h3 class="sr">묻기 전에 먼저 연락</h3><p>기일이 잡히거나 상대방 서면이 들어오면 바로 알려드립니다. 궁금한 게 생기면 언제든 물어보셔도 됩니다.</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="wrap" aria-label="상담 진행 순서">
+    <h2 class="h2 sm">상담은 이렇게 진행됩니다</h2>
+    <div class="grid c4">
+      <div class="step"><span class="n sr">1단계</span><h3 class="sr">문의</h3><p>전화, 카카오톡, 네이버 예약 중 편한 방법으로 연락 주세요.</p></div>
+      <div class="step"><span class="n sr">2단계</span><h3 class="sr">자료 검토</h3><p>보내 주신 자료로 사실관계와 쟁점을 미리 정리해 둡니다.</p></div>
+      <div class="step"><span class="n sr">3단계</span><h3 class="sr">상담</h3><p>할 수 있는 방법과 진행 순서, 비용을 설명드립니다.</p></div>
+      <div class="step"><span class="n sr">4단계</span><h3 class="sr">위임 · 진행</h3><p>맡기시기로 하면 그날부터 진행 상황을 먼저 알려드립니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 최근 칼럼 (tools/add-column.py가 home-column-grid 안을 갱신) ===== -->
+  <section class="wrap home-column" id="column" aria-label="최근 칼럼">
+    <div class="shead"><h2 class="h2 sm">칼럼</h2><a class="lk" href="/column/">칼럼 전체 보기</a></div>
     <div class="home-column-grid">
       <a class="hc-card reveal" href="/column/stalking-crime-punishment/">
         <div class="hc-thumb hc-thumb-criminal"><span>형사</span></div>
@@ -996,119 +193,68 @@
     </div>
   </section>
 
-  <!-- ===== FAQ ===== -->
-  <section class="faq-section" id="faq" aria-label="자주 묻는 질문">
-    <div class="faq-inner">
-      <div class="section-label">FAQ</div>
-      <h2 class="section-heading reveal">자주 묻는 질문</h2>
-      <dl class="faq-list">
-        <div class="faq-item reveal">
-          <dt class="faq-q">첫 상담은 어떻게 진행되나요?</dt>
-          <dd class="faq-a">온라인 상담 신청 또는 전화(0507-1379-6089)로 예약 후, 사무실 방문이나 전화 상담을 진행합니다. 첫 상담에서 사건 개요를 파악하고 진행 방향과 비용을 안내해 드립니다.</dd>
-        </div>
-        <div class="faq-item reveal reveal-delay-1">
-          <dt class="faq-q">형사 사건은 체포·구속 전에 변호인 선임이 필요한가요?</dt>
-          <dd class="faq-a">필수는 아니지만 빠를수록 좋습니다. 첫 조사에서 한 진술은 나중에 바로잡기 어려워서, 조사 전에 진술 방향을 함께 정리해 두는 것이 도움이 됩니다. 이미 체포·구속되었다면 구속적부심이나 보석 청구도 바로 검토합니다.</dd>
-        </div>
-        <div class="faq-item reveal reveal-delay-2">
-          <dt class="faq-q">담당 변호사가 중간에 바뀌지 않나요?</dt>
-          <dd class="faq-a">바뀌지 않습니다. 상담한 변호사 최우준이 판결이 나올 때까지 직접 맡고, 다른 변호사나 직원에게 사건을 넘기지 않습니다.</dd>
-        </div>
-        <div class="faq-item reveal reveal-delay-3">
-          <dt class="faq-q">수임료는 어떻게 책정되나요?</dt>
-          <dd class="faq-a">사건의 종류와 난이도, 진행 단계에 따라 다릅니다. 첫 상담에서 사건 내용을 들은 뒤 비용을 안내해 드립니다. 상담을 받았다고 해서 반드시 사건을 맡기셔야 하는 것은 아닙니다.</dd>
-        </div>
-        <div class="faq-item reveal reveal-delay-1">
-          <dt class="faq-q">사무실 위치는 어디인가요?</dt>
-          <dd class="faq-a">서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)에 위치해 있습니다. 지하철 8호선 문정역 및 서울동부지방법원 인근으로 접근이 편리합니다.</dd>
-        </div>
-      </dl>
+  <section class="wrap" id="youtube" aria-label="유튜브">
+    <div class="shead"><div><p class="eyebrow sr">유튜브</p><h2 class="h2 sm" style="margin-top:16px">별걸다하는 최변</h2></div><a class="pill" href="https://www.youtube.com/@%EB%B3%84%EA%B1%B8%EB%8B%A4%ED%95%98%EB%8A%94%EC%B5%9C%EB%B3%80" target="_blank" rel="noopener">채널 보러 가기 →</a></div>
+    <!-- YOUTUBE:START (tools/update-youtube.py가 자동 갱신) -->
+    <div class="yt-grid"></div>
+    <!-- YOUTUBE:END -->
+  </section>
+
+  <section class="wrap" id="faq" aria-label="자주 묻는 질문">
+    <div class="faq">
+      <h2 class="h2 sm" style="line-height:1.3">자주 묻는 질문</h2>
+      <div class="box">
+          <details open><summary>첫 상담은 어떻게 진행되나요?</summary><p>전화, 카카오톡, 네이버 예약 중 편한 방법으로 예약하신 뒤 사무실 방문이나 전화로 상담합니다. 첫 상담에서 사건 개요를 듣고 진행 방향과 비용을 안내해 드립니다.</p></details>
+          <details><summary>형사 사건은 조사 전에 변호인을 선임해야 하나요?</summary><p>꼭 그래야 하는 것은 아니지만 빠를수록 좋습니다. 첫 조사에서 한 진술은 나중에 바로잡기 어려워서, 조사 전에 진술 방향을 함께 정리해 두는 것이 도움이 됩니다.</p></details>
+          <details><summary>담당 변호사가 중간에 바뀌지 않나요?</summary><p>바뀌지 않습니다. 상담한 변호사 최우준이 판결이 나올 때까지 직접 맡고, 다른 변호사나 직원에게 사건을 넘기지 않습니다.</p></details>
+          <details><summary>수임료는 어떻게 정해지나요?</summary><p>사건의 종류와 난이도, 진행 단계에 따라 다릅니다. 첫 상담에서 사건 내용을 들은 뒤 비용을 안내해 드리며, 상담을 받았다고 꼭 사건을 맡기셔야 하는 것은 아닙니다.</p></details>
+          <details><summary>사무실은 어디에 있나요?</summary><p>서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)입니다. 지하철 8호선 문정역과 서울동부지방법원 근처입니다.</p></details>
+      </div>
     </div>
   </section>
 
-  <!-- ===== CTA SECTION ===== -->
-  <div class="cta-section">
-    <h2 class="cta-heading reveal">사건 이야기를 들려주세요</h2>
-    <p class="cta-sub reveal">상황을 듣고, 지금 할 수 있는 일부터 정리해 드립니다.</p>
-    <div class="cta-actions reveal reveal-delay-1">
-      <a href="#" class="btn-white" onclick="openModal(); return false;">온라인 상담 신청</a>
-      <a href="tel:0507-1379-6089" class="btn-white-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1H7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg> 전화 상담</a>
-    </div>
-    <p class="cta-phone reveal reveal-delay-2">
-      전화: <a href="tel:0507-1379-6089">0507-1379-6089</a> &nbsp;|&nbsp; 평일 09:00 – 18:00
-    </p>
-  </div>
-
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="footer-inner">
+  <section class="wrap last" id="location" aria-label="오시는 길">
+    <div class="loc">
+      <div class="ph"><img src="/assets/home/office.jpg" alt="법률사무소 상담실" width="1400" height="935" loading="lazy" /></div>
       <div>
-        <div class="footer-logo">
-          <img src="./logo.svg" alt="" aria-hidden="true" class="footer-logo-mark" />
-          <span class="footer-logo-name"><span class="accent">변호사</span> 최우준</span>
-        </div>
-        <div class="footer-info">
-          서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)<br>
-          사업자등록번호: 336-72-00599<br>
-          © 2026 변호사 최우준. All rights reserved.
-        </div>
+        <h2 class="h2 sm">오시는 길</h2>
+        <p class="ad sr">서울 송파구 법원로 92, 6층 608호<br>(문정동, 파트너스1)</p>
+        <p class="tr">지하철 8호선 문정역, 서울동부지방법원 근처입니다.</p>
+        <dl>
+          <dt>상담 시간</dt><dd>평일 09:00–18:00</dd>
+          <dt>대표전화</dt><dd><a href="tel:070-4162-6859">070-4162-6859</a></dd>
+          <dt>직통</dt><dd><a href="tel:0507-1379-6089">0507-1379-6089</a></dd>
+        </dl>
+        <div class="links"><a class="lk" href="https://www.google.com/maps/dir/?api=1&destination=%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%EB%B2%95%EC%9B%90%EB%A1%9C+92" target="_blank" rel="noopener">구글 지도에서 길찾기</a><a class="lk" href="https://map.naver.com/p/entry/place/2096614068" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>
       </div>
-      <div class="footer-links">
-        <a href="/">홈</a>
-        <a href="services.html">업무분야</a>
-        <a href="about.html">소개</a>
-        <a href="/column/">칼럼</a>
-        <a href="https://www.youtube.com/@별걸다하는최변" target="_blank" rel="noopener">유튜브</a>
-        <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <div class="map"><iframe src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%EB%B2%95%EC%9B%90%EB%A1%9C+92+%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A41&hl=ko&z=17&output=embed" title="구글 지도: 서울 송파구 법원로 92 파트너스1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </section>
+  </main>
+
+  <footer class="ft">
+    <div class="ftin">
+      <div>
+        <p class="logo"><span class="t sr">변호사</span><span class="n sm">최우준</span></p>
+        <p>서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)</p>
+        <p>대표전화 070-4162-6859 · 직통 0507-1379-6089</p>
+        <p>사업자등록번호 336-72-00599 · 광고책임변호사 최우준</p>
+        <p>© 2026 변호사 최우준</p>
       </div>
+      <div class="ftl"><a href="about.html">변호사 소개</a><a href="services.html">업무분야</a><a href="/column/">칼럼</a><a href="/privacy.html">개인정보처리방침</a><a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener">카카오톡</a><a href="https://www.youtube.com/@%EB%B3%84%EA%B1%B8%EB%8B%A4%ED%95%98%EB%8A%94%EC%B5%9C%EB%B3%80" target="_blank" rel="noopener">유튜브</a></div>
     </div>
   </footer>
 
-  <!-- ===== FLOAT BUTTONS ===== -->
-  <div class="float-btns">
-    <a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener" class="float-btn float-kakao" title="카카오톡 상담" aria-label="카카오톡 상담"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>카카오톡</span></a>
-    <a href="tel:0507-1379-6089" class="float-btn float-call" title="전화 상담" aria-label="전화 상담"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1H7c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><span>전화</span></a>
-    <a href="#" class="float-btn float-consult" aria-label="상담 신청" onclick="openModal(); return false;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg><span>상담 신청</span></a>
+  <div class="qk float-btns" aria-label="빠른 상담">
+    <a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>카카오톡</span></a>
+    <a href="tel:070-4162-6859"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>전화</span></a>
+    <a href="https://map.naver.com/p/entry/place/2096614068" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span>방문 예약</span></a>
   </div>
-
-  <!-- ===== MODAL ===== -->
-  <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" onclick="closeModal()" aria-label="닫기">×</button>
-      <h3 id="modal-title">상담 신청</h3>
-      <p>간단한 정보를 남겨주시면 빠르게 연락드리겠습니다.</p>
-      <form id="contactForm" action="https://formspree.io/f/mbdzpjed" method="POST" onsubmit="handleSubmit(event)">
-        <input type="hidden" name="_subject" value="[변호사 최우준 홈페이지] 상담 신청" />
-        <div class="form-group">
-          <label for="name">이름 <span class="req">*</span></label>
-          <input type="text" id="name" name="name" placeholder="홍길동" required />
-        </div>
-        <div class="form-group">
-          <label for="phone">연락처 <span class="req">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
-        </div>
-        <div class="form-group">
-          <label for="area">업무 분야</label>
-          <select id="area" name="area">
-            <option value="">선택해주세요</option>
-            <option>형사 사건</option>
-            <option>민사 소송</option>
-            <option>엔터테인먼트 · IP</option>
-            <option>부동산 분쟁</option>
-            <option>가사 · 상속</option>
-            <option>의료 · 노동</option>
-            <option>기타</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">사건 개요 (간략히)</label>
-          <textarea id="message" name="message" placeholder="어떤 도움이 필요하신지 간략히 적어주세요."></textarea>
-        </div>
-        <p style="font-size:0.75rem; line-height:1.6; color:#888; margin:0 0 0.8rem;">입력하신 정보는 상담 회신에만 쓰이고 상담 후 바로 파기됩니다. 양식 접수 서비스(Formspree, 미국)를 거쳐 전달됩니다. <a href="/privacy.html" target="_blank" style="color:inherit; text-decoration:underline;">개인정보처리방침</a></p>
-        <button type="submit" class="form-submit">상담 신청하기</button>
-      </form>
-    </div>
-  </div>
+  <nav class="mbar float-btns" aria-label="빠른 상담">
+    <a href="tel:070-4162-6859">전화</a>
+    <a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener">카카오톡</a>
+    <a class="pri" href="https://map.naver.com/p/entry/place/2096614068" target="_blank" rel="noopener">상담 예약</a>
+  </nav>
 
   <script type="application/ld+json">
   {
@@ -1238,15 +384,15 @@
             "name": "첫 상담은 어떻게 진행되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "온라인 상담 신청 또는 전화(0507-1379-6089)로 예약 후, 사무실 방문이나 전화 상담을 진행합니다. 첫 상담에서 사건 개요를 파악하고 진행 방향과 비용을 안내해 드립니다."
+              "text": "전화, 카카오톡, 네이버 예약 중 편한 방법으로 예약하신 뒤 사무실 방문이나 전화로 상담합니다. 첫 상담에서 사건 개요를 듣고 진행 방향과 비용을 안내해 드립니다."
             }
           },
           {
             "@type": "Question",
-            "name": "형사 사건은 체포·구속 전에 변호인 선임이 필요한가요?",
+            "name": "형사 사건은 조사 전에 변호인을 선임해야 하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "필수는 아니지만 빠를수록 좋습니다. 첫 조사에서 한 진술은 나중에 바로잡기 어려워서, 조사 전에 진술 방향을 함께 정리해 두는 것이 도움이 됩니다. 이미 체포·구속되었다면 구속적부심이나 보석 청구도 바로 검토합니다."
+              "text": "꼭 그래야 하는 것은 아니지만 빠를수록 좋습니다. 첫 조사에서 한 진술은 나중에 바로잡기 어려워서, 조사 전에 진술 방향을 함께 정리해 두는 것이 도움이 됩니다."
             }
           },
           {
@@ -1259,18 +405,18 @@
           },
           {
             "@type": "Question",
-            "name": "수임료는 어떻게 책정되나요?",
+            "name": "수임료는 어떻게 정해지나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "사건의 종류와 난이도, 진행 단계에 따라 다릅니다. 첫 상담에서 사건 내용을 들은 뒤 비용을 안내해 드립니다. 상담을 받았다고 해서 반드시 사건을 맡기셔야 하는 것은 아닙니다."
+              "text": "사건의 종류와 난이도, 진행 단계에 따라 다릅니다. 첫 상담에서 사건 내용을 들은 뒤 비용을 안내해 드리며, 상담을 받았다고 꼭 사건을 맡기셔야 하는 것은 아닙니다."
             }
           },
           {
             "@type": "Question",
-            "name": "사무실 위치는 어디인가요?",
+            "name": "사무실은 어디에 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)에 위치해 있습니다. 지하철 8호선 문정역 및 서울동부지방법원 인근입니다."
+              "text": "서울 송파구 법원로 92, 6층 608호(문정동, 파트너스1)입니다. 지하철 8호선 문정역과 서울동부지방법원 근처입니다."
             }
           }
         ]
@@ -1279,6 +425,7 @@
   }
   </script>
 
-  <script src="/assets/blog.js"></script>
+
+  <script src="/assets/home.js" defer></script>
 </body>
 </html>
