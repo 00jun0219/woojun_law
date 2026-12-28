@@ -1,7 +1,7 @@
 # 하위 페이지 <head>·빠른 상담 버튼을 2026-12 리뉴얼 셸에 맞춘다 (여러 번 돌려도 같은 결과).
 #   python tools/sync-shell.py            # about·services·privacy·column/** 전부
 #   python tools/sync-shell.py column/<slug>/index.html   # 한 파일만
-# 바꾸는 것: 옛 GANGWONSTATE 글꼴 preload → Google Fonts 링크, Pretendard 링크 제거,
+# 바꾸는 것: 옛 GANGWONSTATE 글꼴 preload·Google Fonts 링크 → 저장소 글꼴(/assets/fonts/fonts.css), color-scheme light only, Pretendard 링크 제거,
 #            theme-color #2D665C → #F7F5F0, 떠 있는 전화 버튼 tel → 대표전화 070-4162-6859,
 #            '상담 신청'(온라인 양식) 버튼 → '상담 예약'(네이버 예약 링크),
 #            바닥글 → 홈과 같은 내용(대표전화·직통, 광고책임변호사, 링크 순서·카카오톡).
@@ -9,15 +9,21 @@
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
-         '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
-         '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700'
-         '&family=Noto+Serif+KR:wght@500;600;700&family=Song+Myung&display=swap" />')
+FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css" />'   # 글꼴은 저장소에서 직접(assets/fonts)
+GFONTS = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com" />\s*<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin />\s*'
+                    r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2[^>]*/>')
+CS = '<meta name="color-scheme" content="light only" />'          # 휴대폰 브라우저의 강제 어두운 화면 끄기
 
 def fix(s):
     s = re.sub(r'<link rel="preload" href="\.?/fonts/GANGWONSTATE-SemiBold\.woff2"[^>]*/>', FONTS, s, count=1)
     s = re.sub(r'\n[ \t]*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^>]*/>', '', s)
+    s = GFONTS.sub(FONTS, s, count=1)
     s = s.replace('<meta name="theme-color" content="#2D665C" />', '<meta name="theme-color" content="#F7F5F0" />')
+    if CS not in s:
+        if '<meta name="theme-color" content="#F7F5F0" />' in s:
+            s = s.replace('<meta name="theme-color" content="#F7F5F0" />', '<meta name="theme-color" content="#F7F5F0" />\n  ' + CS, 1)
+        else:
+            s = re.sub(r'(<meta name="viewport"[^>]*/>)', lambda m: m.group(1) + '\n  ' + CS, s, count=1)
     s = s.replace('href="tel:0507-1379-6089" class="float-btn float-call"', 'href="tel:070-4162-6859" class="float-btn float-call"')
     # 상담 신청(온라인 양식) → 상담 예약(네이버). 양식 마크업과 blog.js 코드는 남겨 둔다(되돌리기 쉽게).
     N = 'https://map.naver.com/p/entry/place/2096614068'

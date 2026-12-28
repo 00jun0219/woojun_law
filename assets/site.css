@@ -18,6 +18,7 @@
 
 /* ===== TOKENS ===== */
 :root {
+  color-scheme: light only; /* 휴대폰 브라우저의 강제 어두운 화면 끄기 */
   /* 2026-12 리뉴얼: 홈(assets/home.css)과 같은 미색·갈색 톤. 옛 이름은 그대로 두고 값만 바꿈 */
   --cream: #F7F5F0;
   --beige: #EFEBE4;
