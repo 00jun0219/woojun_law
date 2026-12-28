@@ -18,6 +18,9 @@ def fix(s):
     s = re.sub(r'<link rel="preload" href="\.?/fonts/GANGWONSTATE-SemiBold\.woff2"[^>]*/>', FONTS, s, count=1)
     s = re.sub(r'\n[ \t]*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^>]*/>', '', s)
     s = GFONTS.sub(FONTS, s, count=1)
+    MOB = '<link rel="stylesheet" href="/assets/fonts/mobile.css" media="(max-width: 760px)" />'   # 모바일 글꼴(Pretendard·고운돋움)
+    if MOB not in s and FONTS in s:
+        s = s.replace(FONTS, FONTS + '\n  ' + MOB, 1)
     s = s.replace('<meta name="theme-color" content="#2D665C" />', '<meta name="theme-color" content="#F7F5F0" />')
     if CS not in s:
         if '<meta name="theme-color" content="#F7F5F0" />' in s:

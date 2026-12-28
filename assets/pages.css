@@ -70,9 +70,9 @@ nav#main-nav { background: rgba(247,245,240,0.97); box-shadow: 0 1px 0 #E7E2D9; 
   .section-inner { max-width: min(1080px, calc(100vw - 260px)); }
 }
 
-/* 모바일 글꼴(2026-12-28 안 1): 제목·목록은 고딕, 서명의 이름만 Song Myung */
+/* 모바일 글꼴(2026-12-28): 제목은 Pretendard, 서명의 이름만 Song Myung */
 @media (max-width: 760px) {
-  .sub-hero h1, .section-heading, .band-heading, .cta-heading { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.35; }
-  .value-title, .detail-title { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.025em; }
-  .credential-text { font-family: 'Noto Sans KR', sans-serif; }
+  .sub-hero h1, .section-heading, .band-heading, .cta-heading { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 650; letter-spacing: -0.03em; line-height: 1.35; }
+  .value-title, .detail-title { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .credential-text { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
 }
