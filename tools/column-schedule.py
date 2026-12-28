@@ -191,6 +191,10 @@ def register(root, d, date):
     """페이지를 쓰고 목록, 홈, 사이트맵, 피드(add-column.py)와 llms.txt, 발행 기록을 갱신한다."""
     m, slug = d["m"], d["slug"]
     page = render(root, d, date)
+    sp = importlib.util.spec_from_file_location("stamp_assets", os.path.join(root, "tools", "stamp-assets.py"))
+    sa = importlib.util.module_from_spec(sp); sp.loader.exec_module(sa)
+    page = sa.stamp(page, root)      # 새 글도 지금 CSS·JS 버전(?v=해시)으로
+    sa.run(root)                     # CSS를 고치고 버전을 안 바꾼 페이지가 있으면 함께 맞춘다
     os.makedirs(os.path.join(root, "column", slug))
     wr(page, root, "column", slug, "index.html")
     spec = importlib.util.spec_from_file_location("add_column", os.path.join(root, "tools", "add-column.py"))

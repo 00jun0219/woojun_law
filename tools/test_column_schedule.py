@@ -51,6 +51,8 @@ class T(unittest.TestCase):
         for f in ("index.html", "column/index.html", "sitemap.xml", "feed.xml", "llms.txt"): self.assertIn("/column/test-a/", self.main_show(f), f)
         page = self.main_show("column/test-a/index.html")
         self.assertIn('<time datetime="2027-01-05">2027년 1월 5일</time>', page); self.assertNotIn("지급명령", re.sub(r"<title>.*?</title>", "", page))
+        for css in ("site.css", "blog.css", "fonts/mobile.css"):                # CSS 주소에 현재 내용 기준 버전이 붙음
+            self.assertRegex(page, rf'href="/assets/{re.escape(css)}\?v=[0-9a-f]{{8}}"')
         for day in ("2027-01-05", "2027-01-06"): self.assertIsNone(self.run_ci(day)[0])   # 두 번 올라가지 않음
         # 변호사가 사이트에서 내린 글은 대기열에 남아 있어도 되살아나지 않는다
         sh("git", "pull", "-q", cwd=self.root); shutil.rmtree(os.path.join(self.root, "column", "test-a"))

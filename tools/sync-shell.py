@@ -5,10 +5,13 @@
 #            theme-color #2D665C → #F7F5F0, 떠 있는 전화 버튼 tel → 대표전화 070-4162-6859,
 #            '상담 신청'(온라인 양식) 버튼 → '상담 예약'(네이버 예약 링크),
 #            바닥글 → 홈과 같은 내용(대표전화·직통, 광고책임변호사, 링크 순서·카카오톡).
+#            CSS·JS 주소 끝 버전(?v=해시, tools/stamp-assets.py).
 # 본문·주소·검색 태그·JSON-LD는 건드리지 않는다.
-import glob, os, re, sys
+import glob, importlib.util, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_sp = importlib.util.spec_from_file_location("stamp_assets", os.path.join(ROOT, "tools", "stamp-assets.py"))
+SA = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(SA)   # CSS·JS 주소에 ?v=해시
 FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css" />'   # 글꼴은 저장소에서 직접(assets/fonts)
 GFONTS = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com" />\s*<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin />\s*'
                     r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2[^>]*/>')
@@ -19,8 +22,8 @@ def fix(s):
     s = re.sub(r'\n[ \t]*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^>]*/>', '', s)
     s = GFONTS.sub(FONTS, s, count=1)
     MOB = '<link rel="stylesheet" href="/assets/fonts/mobile.css" media="(max-width: 760px)" />'   # 모바일 글꼴(Pretendard·고운돋움)
-    if MOB not in s and FONTS in s:
-        s = s.replace(FONTS, FONTS + '\n  ' + MOB, 1)
+    if 'href="/assets/fonts/mobile.css' not in s:     # 버전(?v=)이 붙어 있어도 이미 있는 것으로 본다
+        s = re.sub(r'<link rel="stylesheet" href="/assets/fonts/fonts\.css(?:\?v=[0-9a-f]*)?" />', lambda m: m[0] + '\n  ' + MOB, s, count=1)
     s = s.replace('<meta name="theme-color" content="#2D665C" />', '<meta name="theme-color" content="#F7F5F0" />')
     if CS not in s:
         if '<meta name="theme-color" content="#F7F5F0" />' in s:
@@ -55,7 +58,7 @@ def fix(s):
                           '\n        <a href="/privacy.html">개인정보처리방침</a>'
                           '\n        <a href="https://open.kakao.com/o/spojnq1i" target="_blank" rel="noopener">카카오톡</a>'
                           '\n        <a href="https://www.youtube.com/@%EB%B3%84%EA%B1%B8%EB%8B%A4%ED%95%98%EB%8A%94%EC%B5%9C%EB%B3%80" target="_blank" rel="noopener">유튜브</a>\n      </div>'), s, count=1, flags=re.S)
-    return s
+    return SA.stamp(s, ROOT)   # 마지막에 CSS·JS 버전을 현재 파일 내용에 맞춘다
 
 files = sys.argv[1:] or (["about.html", "services.html", "privacy.html"]
                          + sorted(glob.glob("column/**/index.html", recursive=True, root_dir=ROOT)))
