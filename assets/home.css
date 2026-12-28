@@ -64,12 +64,11 @@ img{max-width:100%}
 
 /* 연락 카드 */
 .contact{padding:16px 24px 0}
-.contact .grid{max-width:1392px;margin:0 auto}
-.ct{padding:32px 32px 30px;min-height:196px}
-.ct .k{margin:0;font-size:14px;font-weight:500;color:var(--muted)}
-.ct .v{margin:14px 0 0;font-size:26px;font-weight:600;letter-spacing:.01em}
-.ct .s{margin:10px 0 0;font-size:15px;color:var(--sub)}
-.ct .f{margin-top:auto;padding-top:24px;display:flex;justify-content:flex-end}
+.contact .grid{max-width:1160px;margin:0 auto}
+@media (min-width:1181px){.contact .grid{max-width:min(1160px,calc(100vw - 240px))}} /* 오른쪽 떠 있는 버튼(68px)과 겹치지 않게 */
+.ct{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px 20px 28px}
+.ct .v{font-size:20px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.ct .n{margin-left:12px;font-family:inherit;font-size:16px;font-weight:500;color:var(--sub);letter-spacing:.02em}
 
 /* 업무분야 */
 .pa{padding:34px 32px 30px;min-height:212px}
