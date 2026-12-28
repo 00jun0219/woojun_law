@@ -38,6 +38,7 @@
     if (href.indexOf('tel:') === 0) ev = 'phone_call_click';
     else if (/(open|pf)\.kakao\.com/.test(href)) ev = 'kakao_click';
     else if (/consult-chungmu\.vercel\.app/.test(href) ||
+             /map\.naver\.com\/p\/entry\/place\//.test(href) ||
              /openModal/.test(a.getAttribute('onclick') || '')) ev = 'consult_click';
     if (!ev) return;
     // 페이지 경로는 GA4가 모든 이벤트에 page_location으로 자동 기록(보고서 '페이지 경로' 측정기준).
