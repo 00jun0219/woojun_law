@@ -236,6 +236,7 @@ def register(root, d, date):
     if "capture" in m: shutil.copyfile(os.path.join(d["folder"], CAPTURE), os.path.join(root, "column", slug, CAPTURE))
     spec = importlib.util.spec_from_file_location("add_column", os.path.join(root, "tools", "add-column.py"))
     ac = importlib.util.module_from_spec(spec); spec.loader.exec_module(ac)
+    wr(ac.with_toc(page), root, "column", slug, "index.html")      # 소제목으로 목차를 만든다(글 내용은 그대로)
     ac.add(slug, m["title"], m["hub"], m["home"], date, m.get("category", "칼럼"))      # 끝에 스스로 점검(--check)까지 한다
     s, mark = rd(root, "llms.txt"), f"목록: {SITE}/column/\n"
     if s.count(mark) != 1: raise Problem("llms.txt에서 칼럼 목록 자리를 못 찾음")

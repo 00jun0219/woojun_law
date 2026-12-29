@@ -120,6 +120,17 @@ class T(unittest.TestCase):
             with self.assertRaises(self.cs.Problem, msg=bad): self.cs.load(self.draft("test-j", "2027-01-05", P + bad))
         with self.assertRaises(self.cs.Problem): self.cs.load(self.draft("test-j", "2027-01-05", title='따옴표 " 제목'))
 
+    def test_field_badge_and_toc(self):
+        self.ok(self.draft("test-t", "2027-01-05", P + "".join(f"<h2>소제목 {i} ― 덧붙임</h2>\n{P}" for i in range(4)), faq=[]))
+        self.ok(self.draft("test-u", "2027-01-06", P, faq=[]))
+        self.assertEqual(self.run_ci("2027-01-05")[0], "test-t"); page = self.main_show("column/test-t/index.html")
+        self.assertEqual(re.findall(r'<li><a href="#(\w+)">([^<]+)</a></li>', page), [(f"s{i + 1}", f"소제목 {i}") for i in range(4)])
+        self.assertEqual(re.findall(r'<h2 id="(\w+)">', page), ["s1", "s2", "s3", "s4"])
+        sec = re.search(r'"articleSection": "([^"]+)"', page)[1]
+        self.assertIn(f'href="/column/test-t/" data-category="칼럼" data-field="{sec.replace("엔터테인먼트", "엔터")}"', self.main_show("column/index.html"))
+        self.assertEqual(self.run_ci("2027-01-06")[0], "test-u"); page = self.main_show("column/test-u/index.html")
+        self.assertNotIn("post-toc", page); self.assertNotIn("<h2 id=", page)      # 소제목이 적으면 없고, 틀 글의 목차도 남지 않는다
+
     def test_case_category_capture_and_no_disclaimer(self):
         import struct, zlib
         def chunk(k, b): return struct.pack(">I", len(b)) + k + b + struct.pack(">I", zlib.crc32(k + b))
@@ -133,17 +144,17 @@ class T(unittest.TestCase):
         with self.assertRaisesRegex(self.cs.Problem, "덧붙은 정보"): self.cs.load(d)
         put(d, png()); self.assertIn("| 위자료 | 일부 인정 |", self.cs.public_text(self.cs.load(d))); self.ok(d)
         self.ok(self.draft("test-o", "2027-01-07", category="수행업무"))
-        chip = lambda c: f"""onclick="filterPosts('{c}', this)">{c}</button>"""
-        self.assertNotIn(chip("수행업무"), self.main_show("column/index.html"))
+        chip = lambda c: f'data-filter="{c}"'
+        self.assertNotIn(chip("사례"), self.main_show("column/index.html"))
         self.assertEqual(self.run_ci("2027-01-05")[0], "test-n")
         page, hub = self.main_show("column/test-n/index.html"), self.main_show("column/index.html")
         self.assertIn('<span class="cat-badge cat-case">사례</span>', page); self.assertIn('<img src="/column/test-n/capture.png" alt="판결문 캡처"', page)
         self.assertIn('property="og:image" content="https://chung-mu.com/column/test-n/capture.png"', page)
         self.assertNotIn("법률 자문이 아닙니다", page); self.assertNotIn("자주 묻는 질문", page)
-        self.assertIn('href="/column/test-n/" data-category="사례"', hub); self.assertNotIn(chip("수행업무"), hub); self.assertIn("column/test-n/capture.png", self.main_files())
+        self.assertIn('href="/column/test-n/" data-category="사례"', hub); self.assertEqual(hub.count(chip("사례")), 1); self.assertIn("column/test-n/capture.png", self.main_files())
         self.assertNotIn("capture.png", self.main_show("index.html")); self.assertIn("- [사례] 시험 칼럼 test-n", self.main_show("llms.txt"))
         self.assertEqual(self.run_ci("2027-01-07")[0], "test-o"); hub = self.main_show("column/index.html")
-        self.assertEqual(hub.count(chip("수행업무")), 1); self.assertIn("법률 자문이 아닙니다", self.main_show("column/test-o/index.html"))
+        self.assertEqual(hub.count(chip("사례")), 1); self.assertNotIn(chip("수행업무"), hub); self.assertIn("법률 자문이 아닙니다", self.main_show("column/test-o/index.html"))
         # 확인한 뒤 그림만 바뀌어도 확인이 풀린다
         d = self.draft("test-p", "2027-01-08", category="사례", capture="판결문 캡처"); put(d, png()); self.ok(d)
         put(os.path.join(self.q, "test-p"), png(chunk(b"sRGB", b"\0"))); self.pushq(); slug, rows, _ = self.run_ci("2027-01-08")

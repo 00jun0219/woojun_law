@@ -92,12 +92,75 @@ async function handleSubmit(e) {
   }
 }
 
-/* 칼럼 허브 카테고리 필터 (진행적 향상 — JS 없어도 전체 카드 노출) */
-function filterPosts(category, btn) {
-  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.querySelectorAll('.post-card').forEach(card => {
-    const match = category === 'all' || card.getAttribute('data-category') === category;
-    card.style.display = match ? '' : 'none';
-  });
-}
+/* 칼럼 목록: 분야 단추 + 찾기 (진행적 향상 — JS가 없으면 도구를 숨기고 전체 카드를 그대로 보여 준다) */
+(function () {
+  const grid = document.getElementById('post-grid');
+  const q = document.getElementById('hub-q');
+  if (!grid || !q) return;
+  const chips = [...document.querySelectorAll('.filter-chip')];
+  const count = document.getElementById('hub-count');
+  const clear = document.getElementById('hub-clear');
+  const empty = document.getElementById('hub-empty');
+  const btn = empty.querySelector('button');
+  const norm = s => s.toLowerCase().replace(/[\s·‘’“”'"―,.?!~]/g, '');
+  const cards = [...grid.querySelectorAll('.post-card')].map(el => ({
+    el,
+    groups: [el.dataset.field, ['사례', '수행업무'].includes(el.dataset.category) ? '사례' : ''],
+    text: norm(['.post-card-title', '.post-card-excerpt', '.cat-badge'].map(c => el.querySelector(c).textContent).join(' '))
+  }));
+  let field = '';
+
+  function apply() {
+    const words = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
+    const hit = c => words.every(w => c.text.includes(w));
+    const inField = c => !field || c.groups.includes(field);
+    let n = 0, elsewhere = 0;
+    cards.forEach(c => {
+      const ok = hit(c) && inField(c);
+      c.el.style.display = ok ? '' : 'none';
+      if (ok) n++; else if (hit(c)) elsewhere++;
+    });
+    chips.forEach(c => {
+      const on = c.dataset.filter === field;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    const word = q.value.trim();
+    clear.hidden = !word;
+    count.textContent = !n ? '' : (field ? field + ' ' : '') + (word ? '‘' + word + '’ ' : field ? '' : '전체 ') + n + '편';
+    count.hidden = !n;
+    empty.hidden = n > 0;
+    if (!n) {
+      empty.querySelector('.hub-empty-title').textContent = (field ? field + ' 분야에 ' : '') + '‘' + word + '’ 관련 칼럼이 없습니다.';
+      empty.querySelector('.hub-empty-help').textContent = elsewhere ? '다른 분야에는 ' + elsewhere + '편 있습니다.' : '더 짧은 낱말로 찾아보세요.';
+      btn.textContent = elsewhere ? '모든 분야에서 보기' : '전체 칼럼 보기';
+      btn.onclick = () => { field = ''; if (!elsewhere) q.value = ''; apply(); q.focus(); };
+    }
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => { field = c.dataset.filter; apply(); }));
+  q.addEventListener('input', apply);
+  clear.addEventListener('click', () => { q.value = ''; apply(); q.focus(); });
+  apply();   // 뒤로 가기로 돌아왔을 때 브라우저가 되살린 검색어도 반영
+})();
+
+/* 칼럼 글 목차: 넓은 화면에서는 글 왼쪽에 펼쳐 두고, 읽는 소제목을 진하게. 좁은 화면에서는 접어 둔다 */
+(function () {
+  const box = document.querySelector('.post-toc details');
+  if (!box) return;
+  const wide = window.matchMedia('(min-width: 1240px)');
+  const fit = () => { box.open = wide.matches; };
+  fit();
+  wide.addEventListener('change', fit);
+  const links = [...box.querySelectorAll('a')];
+  const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+  let wait = false;
+  function mark() {
+    wait = false;
+    let now = -1;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) now = i; });
+    links.forEach((a, i) => { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();

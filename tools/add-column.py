@@ -5,9 +5,11 @@
 # 검증: 실행 후 `python tools/add-column.py --check` 로 JSON-LD 파싱·첫 항목 확인.
 # 썸네일: 등록 후 커버 이미지를 추가했으면 `python tools/add-column.py --thumbs` 로 홈 카드 썸네일 재동기화.
 # 피드: 등록 시 feed.xml(RSS)을 칼럼 JSON-LD에서 통째로 재생성한다. 수동 재생성은 `--feed`.
+# 목록 분류·검색: `--hub` 가 칼럼 JSON-LD의 articleSection(분야)으로 카드 배지와 분류 단추를 다시 맞춘다. 등록 때도 자동으로 돈다.
+# 글 목차: `--toc` 가 모든 칼럼의 소제목으로 목차를 다시 만든다(여러 번 돌려도 같은 결과).
 # 색인 알림: push·라이브 반영 **후** `python tools/add-column.py --ping <slug> [...]` (IndexNow → 네이버·Bing).
 #           slug 없이 `--ping`이면 사이트맵 전체 URL을 보낸다.
-import io, json, re, sys, datetime, os, glob, urllib.request
+import html, io, json, re, sys, datetime, os, glob, urllib.request
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
@@ -96,7 +98,70 @@ def check():
     print("feed items =", n)
 
 
-BADGE = {"칼럼": "cat-column", "사례": "cat-case", "수행업무": "cat-case"}
+# ───────── 목록 분류 단추와 글 목차 ─────────
+# (JSON-LD articleSection, 단추·배지에 보이는 이름). 글이 한 편도 없는 분야는 단추를 만들지 않는다.
+FIELDS = (("민사", "민사"), ("부동산", "부동산"), ("형사", "형사"), ("엔터테인먼트·IP", "엔터·IP"),
+          ("가사·상속", "가사·상속"), ("의료·노동", "의료·노동"))      # 순서는 업무분야 페이지와 같게
+CASES = ("사례", "수행업무")          # 이 형식의 글이 올라오면 '사례' 단추가 생긴다
+TOC_MIN = 4                          # 소제목이 이보다 적으면 목차를 넣지 않는다
+
+
+def section(slug):
+    p = next((x for x in jsonld(read(f"column/{slug}/index.html"))["@graph"] if x["@type"] in ("BlogPosting", "NewsArticle")), {})
+    return p.get("articleSection", "")
+
+
+def sync_hub(s):
+    """목록 HTML을 받아 카드 배지(분야)와 분류 단추를 다시 맞춘 HTML을 돌려준다."""
+    label, seen = dict(FIELDS), set()
+
+    def card(m):
+        slug, kind = m["slug"], html.unescape(m["kind"])
+        field = label.get(section(slug), "")
+        seen.add(field)
+        if kind in CASES: seen.add("사례")
+        k, badge = html.escape(kind), field or kind
+        extra = f'\n          <span class="post-card-kind">{k}</span>' if field and kind != "칼럼" else ""
+        return (f'      <a class="post-card reveal" href="/column/{slug}/" data-category="{k}" data-field="{field}">\n'
+                f'        <div class="post-card-top">\n          <span class="cat-badge cat-column">{html.escape(badge)}</span>{extra}\n')
+
+    s = re.sub(r'      <a class="post-card reveal" href="/column/(?P<slug>[^/"]+)/" data-category="(?P<kind>[^"]*)"[^>]*>\n'
+               r'        <div class="post-card-top">\n          <span class="cat-badge [^\n]*\n(?:          <span class="post-card-kind">[^\n]*\n)?', card, s)
+    names = ["전체"] + [n for _, n in FIELDS if n in seen] + (["사례"] if "사례" in seen else [])
+    chips = "".join(f'        <button type="button" class="filter-chip{" active" if i == 0 else ""}" data-filter="{"" if i == 0 else n}" '
+                    f'aria-pressed="{"true" if i == 0 else "false"}">{n}</button>\n' for i, n in enumerate(names))
+    s, n = re.subn(r'(<div class="filter-bar"[^>]*>\n).*?(      </div>)', lambda m: m[1] + chips + m[2], s, count=1, flags=re.S)
+    assert n == 1, "분류 단추 자리를 못 찾음"
+    return s
+
+
+def with_toc(s):
+    """칼럼 HTML을 받아 소제목(h2)에 id를 붙이고 목차를 (다시) 넣은 HTML을 돌려준다."""
+    s = re.sub(r'      <nav class="post-toc".*?</nav>\n\n', "", s, flags=re.S)
+    a = s.index('<div class="post-body">'); b = s.index("<!-- CTA -->", a)
+    body = re.sub(r'<h2 id="(?:s\d+|faq)">', "<h2>", s[a:b])
+    heads = re.findall(r"<h2>(.*?)</h2>", body, re.S)
+    if len(heads) >= TOC_MIN:
+        ids = ["faq" if h == "자주 묻는 질문" else f"s{i}" for i, h in enumerate(heads, 1)]
+        it = iter(ids)
+        body = re.sub(r"<h2>", lambda _: f'<h2 id="{next(it)}">', body)
+        rows = "".join(f'          <li><a href="#{i}">{re.sub(r"<[^>]+>", "", h).split(" ― ")[0].strip()}</a></li>\n' for i, h in zip(ids, heads))
+        toc = (f'      <nav class="post-toc" aria-label="이 글의 목차">\n        <details>\n          <summary>목차</summary>\n'
+               f'          <ul>\n{rows}          </ul>\n        </details>\n      </nav>\n\n')
+        s = s[:a].rstrip(" ") + toc + "      " + body + s[b:]
+    else:
+        s = s[:a] + body + s[b:]
+    return s
+
+
+def sync_toc():
+    n = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, "column", "*", "index.html"))):
+        p = os.path.relpath(f, ROOT); t = with_toc(read(p)); write(p, t); n += 'class="post-toc"' in t
+    print("toc pages =", n)
+
+
+CATEGORIES = ("칼럼", "사례", "수행업무")
 
 
 def add(slug, title, excerpt, excerpt_short, date, category="칼럼"):
@@ -105,21 +170,18 @@ def add(slug, title, excerpt, excerpt_short, date, category="칼럼"):
     assert os.path.exists(os.path.join(ROOT, "column", slug, "index.html")), "칼럼 페이지가 없음"
     assert "/assets/analytics.js" in read(f"column/{slug}/index.html"), "<head>에 GA4 analytics.js 누락"
 
+    assert category in CATEGORIES, category
     # 1) 허브: 카드 + ItemList (반드시 "@type": "ItemList" 뒤의 itemListElement에만 삽입)
     s = read(HUB)
     assert url not in s, "이미 등록됨"
     card = (f'      <a class="post-card reveal" href="/column/{slug}/" data-category="{category}">\n'
-            f'        <div class="post-card-top">\n          <span class="cat-badge {BADGE[category]}">{category}</span>\n'
+            f'        <div class="post-card-top">\n          <span class="cat-badge cat-column">{category}</span>\n'
             f'          <span class="post-card-date">{dot}</span>\n        </div>\n'
             f'        <div class="post-card-title">{title}</div>\n'
             f'        <div class="post-card-excerpt">{excerpt}</div>\n'
             f'        <div class="post-card-more">자세히 보기 →</div>\n      </a>\n')
     s = s.replace("      <!-- POSTS: 최신순 -->\n", "      <!-- POSTS: 최신순 -->\n" + card, 1)
-    # 목록 위 분류 단추: 그 분류의 첫 글이 올라갈 때 '사례' 뒤에 만든다
-    if f"filterPosts('{category}'" not in s:
-        after = """      <button class="filter-chip" onclick="filterPosts('사례', this)">사례</button>\n"""
-        assert s.count(after) == 1, "분류 단추 자리를 못 찾음"
-        s = s.replace(after, after + after.replace("사례", category))
+    s = sync_hub(s)      # 배지에 분야를 넣고, 새 분야나 첫 사례가 올라오면 분류 단추도 생긴다
     a = s.index('"@type": "ItemList"')
     b = s.index('"itemListElement": [\n', a) + len('"itemListElement": [\n')
     c = s.index("\n          ]", b)
@@ -167,6 +229,10 @@ if __name__ == "__main__":
         check()
     elif sys.argv[1:] == ["--thumbs"]:
         sync_thumbs()
+    elif sys.argv[1:] == ["--hub"]:
+        write(HUB, sync_hub(read(HUB))); check()
+    elif sys.argv[1:] == ["--toc"]:
+        sync_toc()
     elif sys.argv[1:] == ["--feed"]:
         feed()
     elif sys.argv[1:2] == ["--ping"]:
