@@ -160,6 +160,10 @@ img{max-width:100%}
 .ft{margin-top:0;background:var(--brown-d);color:#B3AA9F}
 .ftin{max-width:1240px;margin:0 auto;padding:56px 40px 52px;display:flex;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;font-size:13.5px;line-height:1.95}
 .ftin p{margin:0}
+.ftin .nw{white-space:nowrap}
+.ft-legal{display:flex;flex-wrap:wrap;margin-top:14px;line-height:1.4;color:#F7F5F0}
+.ft-legal a+a{margin-left:13px;padding-left:13px;border-left:1px solid #6F665C}
+.ft-legal a:hover{color:#fff}
 .ftin .logo{margin:0 0 14px;color:#F7F5F0}
 .ftin .logo .t{font-size:12px;color:#F7F5F0}.ftin .logo .n{font-size:24px}
 .ftl{display:flex;gap:24px;align-items:flex-start;color:#F7F5F0;flex-wrap:wrap}

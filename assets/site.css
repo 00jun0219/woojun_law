@@ -396,6 +396,11 @@ footer { background: #3A342F; padding: 3.5rem max(5%, 20px) 3.25rem; }
 .footer-info a { color: inherit; text-decoration: none; }
 .footer-info a:hover { color: #F7F5F0; }
 .footer-links a { color: #F7F5F0; font-size: 0.84rem; }
+.footer-info .nw { white-space: nowrap; }
+.ft-legal { display: flex; flex-wrap: wrap; margin-top: 0.9rem; font-family: var(--sans); font-size: 0.84rem; line-height: 1.4; }
+.ft-legal a { color: #F7F5F0; text-decoration: none; }
+.ft-legal a + a { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid #6F665C; }
+.ft-legal a:hover { color: #fff; }
 .footer-links a:hover { color: #fff; }
 
 /* 빠른 상담: PC는 오른쪽 가운데 흰 세로 막대, 모바일은 아래 막대 (홈과 같은 모양) */

@@ -53,6 +53,8 @@ class T(unittest.TestCase):
         self.assertIn('<time datetime="2027-01-05">2027년 1월 5일</time>', page); self.assertNotIn("지급명령", re.sub(r"<title>.*?</title>", "", page))
         for css in ("site.css", "blog.css", "fonts/mobile.css"):                # CSS 주소에 현재 내용 기준 버전이 붙음
             self.assertRegex(page, rf'href="/assets/{re.escape(css)}\?v=[0-9a-f]{{8}}"')
+        foot = page[page.index("<footer"):page.index("</footer>")]                # 하단 사업자 정보와 약관·방침 링크(tools/business-info.py)
+        for x in ("사업자등록번호 336-72-00599", 'href="/terms.html"', 'href="/privacy.html"', "ftc.go.kr/bizCommPop.do?wrkr_no=3367200599"): self.assertEqual(foot.count(x), 1, x)
         for day in ("2027-01-05", "2027-01-06"): self.assertIsNone(self.run_ci(day)[0])   # 두 번 올라가지 않음
         # 변호사가 사이트에서 내린 글은 대기열에 남아 있어도 되살아나지 않는다
         sh("git", "pull", "-q", cwd=self.root); shutil.rmtree(os.path.join(self.root, "column", "test-a"))
