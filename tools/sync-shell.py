@@ -61,6 +61,7 @@ def fix(s):
     return SA.stamp(s, ROOT)   # 마지막에 CSS·JS 버전을 현재 파일 내용에 맞춘다
 
 files = sys.argv[1:] or (["about.html", "services.html", "privacy.html"]
+                         + sorted(glob.glob("practice/*/index.html", root_dir=ROOT))
                          + sorted(glob.glob("column/**/index.html", recursive=True, root_dir=ROOT)))
 changed = 0
 for f in files:
