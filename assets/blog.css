@@ -393,17 +393,17 @@ main.page > article { border: 0; border-radius: 20px; box-shadow: none; }
   .post-related .section-label { text-align: left; }
 }
 
-/* 모바일 글꼴(2026-12-28): 칼럼 제목·소제목은 Pretendard, 본문은 고운돋움(굵은 글씨는 Pretendard로 진짜 굵게) */
+/* 모바일 글꼴(2026-12-30): 칼럼 제목·소제목은 고운바탕, 본문과 굵은 글씨는 Asta Sans */
 @media (max-width: 760px) {
-  .hub-title, .article-title { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 650; letter-spacing: -0.03em; line-height: 1.38; }
-  .post-body h2, .post-body h3, .post-card-title, .post-cta h3, .qa-q { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; letter-spacing: -0.02em; }
-  .post-body, .post-body p, .post-body li, .post-card-excerpt, .qa-a { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; letter-spacing: 0; }
+  .hub-title, .article-title { font-family: 'Gowun Batang','Noto Serif KR',serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+  .post-body h2, .post-body h3, .post-card-title, .post-cta h3, .qa-q { font-family: 'Gowun Batang','Noto Serif KR',serif; font-weight: 700; letter-spacing: -0.02em; }
+  .post-body, .post-body p, .post-body li, .post-card-excerpt, .qa-a { font-family: 'Asta Sans','Noto Sans KR',sans-serif; letter-spacing: 0; }
   /* 모바일 본문 왼쪽 맞춤(2026-12-28 사용자): 양쪽 맞춤의 낱말 잘림·띄어쓰기 벌어짐 방지. 긴 영문·주소·사건번호는 넘치면 줄바꿈 */
   .post-body p, .post-body li, .post-body blockquote, .qa-a { text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
-  .post-body td { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; }
-  .post-body th { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
+  .post-body td { font-family: 'Asta Sans','Noto Sans KR',sans-serif; }
+  .post-body th { font-family: 'Asta Sans','Noto Sans KR',sans-serif; font-weight: 600; }
   .post-body th, .post-body td { font-size: 0.9rem; padding-right: 0.6rem; }
-  .post-body strong, .post-body b, .qa-a strong { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
+  .post-body strong, .post-body b, .qa-a strong { font-family: 'Asta Sans','Noto Sans KR',sans-serif; font-weight: 600; }
 }
 
 /* ===================================================================
@@ -479,6 +479,6 @@ html:not(.js) .hub-tools { display: none; }
   .hub-tools .filter-chip { padding: 0; height: 40px; }
   .hub-count { margin-top: 1.4rem; }
   .hub-empty { padding: 2.75rem 0; text-align: left; border-bottom: 1px solid #E1DBD1; }
-  .hub-empty-title, .post-toc summary { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
-  .hub-empty-help, .post-toc a { font-family: 'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif; }
+  .hub-empty-title, .post-toc summary { font-family: 'Asta Sans','Noto Sans KR',sans-serif; }
+  .hub-empty-help, .post-toc a { font-family: 'Asta Sans','Noto Sans KR',sans-serif; }
 }

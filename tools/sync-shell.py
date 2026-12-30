@@ -23,7 +23,7 @@ def fix(s):
     s = re.sub(r'<link rel="preload" href="\.?/fonts/GANGWONSTATE-SemiBold\.woff2"[^>]*/>', FONTS, s, count=1)
     s = re.sub(r'\n[ \t]*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^>]*/>', '', s)
     s = GFONTS.sub(FONTS, s, count=1)
-    MOB = '<link rel="stylesheet" href="/assets/fonts/mobile.css" media="(max-width: 760px)" />'   # 모바일 글꼴(Pretendard·고운돋움)
+    MOB = '<link rel="stylesheet" href="/assets/fonts/mobile.css" media="(max-width: 760px)" />'   # 모바일 글꼴(고운바탕·Asta Sans)
     if 'href="/assets/fonts/mobile.css' not in s:     # 버전(?v=)이 붙어 있어도 이미 있는 것으로 본다
         s = re.sub(r'<link rel="stylesheet" href="/assets/fonts/fonts\.css(?:\?v=[0-9a-f]*)?" />', lambda m: m[0] + '\n  ' + MOB, s, count=1)
     s = s.replace('<meta name="theme-color" content="#2D665C" />', '<meta name="theme-color" content="#F7F5F0" />')

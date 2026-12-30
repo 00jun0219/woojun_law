@@ -326,18 +326,19 @@ img{max-width:100%}
 .fx .about .ph img{will-change:transform}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 
-/* 모바일 글꼴(2026-12-28): 제목·메뉴·버튼·짧은 라벨은 Pretendard, 읽는 글은 고운돋움, '최우준' 이름만 Song Myung.
-   글꼴 파일은 /assets/fonts/mobile.css(폭 760px 이하에서만 불러옴) */
+/* 모바일 글꼴(2026-12-30): 제목은 고운바탕(굵기 700 하나), 읽는 글·메뉴·버튼·라벨은 Asta Sans, '최우준' 이름만 Song Myung. PC(761px 이상)는 그대로 */
 @media (max-width:760px){
   :root{--sub:#5A554F;--muted:#736D66}
-  body,.sr,.sm,.band,.hc-title,.h2,.about h2,.way h2,.faq summary,.lk,.pill,.mbar a,.mnav a,.ftin{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
+  body,.sr,.sm,.band,.faq summary,.lk,.pill,.mbar a,.mnav a,.ftin{font-family:'Asta Sans','Noto Sans KR',sans-serif}
+  .hero .hero-slogan,.h2,.about h2,.way h2,.pa .t,.hc-title,.step h3,.way h3{font-family:'Gowun Batang','Noto Serif KR',serif}
   .logo .n,.hero-name .n{font-family:'Song Myung',serif}
   .logo .t,.hero-name .t{font-weight:500}
-  .hero .hero-slogan{font-weight:600;letter-spacing:-.02em;line-height:1.55}
-  .h2,.about h2,.way h2{font-weight:650;letter-spacing:-.03em;line-height:1.32}
-  .pa .t,.hc-title,.step h3,.way h3,.faq summary{font-weight:600;letter-spacing:-.02em}
-  .pa .d,.hc-excerpt,.lead,.step p,.way .col p,.faq details p,.loc .tr,.yt .tt{font-family:'Gowun Dodum','Pretendard Variable','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;line-height:1.75}
-  .pa .d strong,.lead strong,.faq details p strong,.way .col p strong{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;font-weight:600}
+  .hero .hero-slogan{font-weight:700;letter-spacing:-.02em;line-height:1.55}
+  .h2,.about h2,.way h2{font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .pa .t,.hc-title,.step h3,.way h3{font-weight:700;letter-spacing:-.02em}
+  .faq summary{font-weight:600;letter-spacing:-.01em}
+  .pa .d,.hc-excerpt,.lead,.step p,.way .col p,.faq details p,.loc .tr,.yt .tt{font-family:'Asta Sans','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;line-height:1.75}
+  .pa .d strong,.lead strong,.faq details p strong,.way .col p strong{font-family:'Asta Sans','Noto Sans KR',sans-serif;font-weight:600}
   .band{font-weight:500;letter-spacing:-.005em}
 }
 
@@ -361,7 +362,7 @@ html{scroll-padding-top:80px}
   #main-nav{top:0}
   #main-nav.sc .hd{transform:none}
   html{scroll-padding-top:68px}
-  .hero-org{margin:0 0 8px;font-size:12.5px;letter-spacing:.12em;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif}
+  .hero-org{margin:0 0 8px;font-size:12.5px;letter-spacing:.12em;font-family:'Asta Sans','Noto Sans KR',sans-serif}
   .hero-cta{display:none}
   .mnav .mcta{display:flex;align-items:center;justify-content:center;height:50px;margin:10px 0 16px;border:0;border-radius:14px;background:var(--brown);color:#F7F5F0;font-weight:600}
   .mnav a:nth-last-child(2){border-bottom:0}

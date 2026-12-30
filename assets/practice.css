@@ -112,11 +112,11 @@
   .pr-body { font-size: 16px; line-height: 1.8; }
   .pr-sec { padding-bottom: 44px; scroll-margin-top: 76px; }
   .pr-sec + .pr-sec { padding-top: 40px; }
-  .pr-sec h2, .pr-cta h2 { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 650; font-size: 23px; line-height: 1.4; letter-spacing: -0.03em; }
-  .pr-sec h3 { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-size: 17px; letter-spacing: -0.02em; margin-top: 28px; }
-  .pr-steps strong, .pr-dl dt { font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; font-weight: 600; }
+  .pr-sec h2, .pr-cta h2 { font-family: 'Gowun Batang','Noto Serif KR',serif; font-weight: 700; font-size: 23px; line-height: 1.42; letter-spacing: -0.02em; }
+  .pr-sec h3 { font-family: 'Gowun Batang','Noto Serif KR',serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; margin-top: 28px; }
+  .pr-steps strong, .pr-dl dt { font-family: 'Asta Sans','Noto Sans KR',sans-serif; font-weight: 600; }
   .pr-steps li { padding-left: 34px; }
-  .pr-steps li::before { font-family: 'Pretendard Variable',Pretendard,sans-serif; font-weight: 600; font-size: 19px; line-height: 1.5; }
+  .pr-steps li::before { font-family: 'Asta Sans','Noto Sans KR',sans-serif; font-weight: 600; font-size: 19px; line-height: 1.5; }
   .pr-dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   /* 표는 한 줄씩 쌓아 보여 준다 */
   .pr-table, .pr-table tbody, .pr-table tr, .pr-table th, .pr-table td { display: block; width: auto; }
