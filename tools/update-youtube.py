@@ -36,6 +36,7 @@ def videos(feed):
     for e in root.findall("a:entry", NS)[:COUNT]:
         vid = e.findtext("yt:videoId", "", NS)
         title = e.findtext("a:title", "", NS).strip()
+        title = re.sub(r"(\s+#\S+)+$", "", title)   # 제목 끝 해시태그(#shorts 등)는 뺀다
         pub = e.findtext("a:published", "", NS)[:10]
         if vid and title:
             out.append((vid, title, pub))
