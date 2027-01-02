@@ -56,9 +56,15 @@
   </url>
   <url>
     <loc>https://chung-mu.com/column/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chung-mu.com/column/holographic-will-requirements/</loc>
+    <lastmod>2027-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://chung-mu.com/column/criminal-deposit-victim/</loc>
